@@ -39,15 +39,16 @@ top bar of the motion experience.
 The tracker is live and the repo is wired to Vercel, so every push to `main`
 redeploys it.
 
-- **Live tracker** — https://hackathon-tracker-zeta.vercel.app/hackathons
-- **Motion experience** — https://hackathon-tracker-zeta.vercel.app/
+- **Live tracker** — https://hackathon-tracker-zeta.vercel.app/
 - **Source** — https://github.com/comzzy/hackathon-tracker
 - **Vercel project** — `hackathon-tracker` (kane team), linked to the repo with
   the production branch `main`
 
 `vercel.json` sets the build to `node build.mjs` with the output directory
 `public`, so Vercel builds the same static bundle that `npm run build`
-produces locally. `build.mjs` copies the six site files into `public/`.
+produces locally. `build.mjs` publishes the tracker as the site root
+(`public/index.html`). The CyOps motion experience stays in the repo but is not
+published — add it back to `FILES` in `build.mjs` if you want it live again.
 
 Note: the team-scoped alias `hackathon-tracker-kane-08c1.vercel.app` sits behind
 the team's Vercel Authentication, so the personal alias above is the one to share.

@@ -1,6 +1,9 @@
 /**
  * Assemble the deployable static site into ./public.
  * Vercel serves ./public as the deployment output (see vercel.json).
+ *
+ * The hackathon tracker is the site root. The CyOps motion experience
+ * (index.html, styles.css, app.js) stays in the repo but is not published.
  */
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -10,20 +13,17 @@ const root = fileURLToPath(new URL(".", import.meta.url));
 const out = join(root, "public");
 
 const FILES = [
-  "index.html",
-  "styles.css",
-  "app.js",
-  "hackathons.html",
-  "tracker.css",
-  "tracker.js",
+  ["hackathons.html", "index.html"],
+  ["tracker.css", "tracker.css"],
+  ["tracker.js", "tracker.js"],
 ];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
-for (const file of FILES) {
-  cpSync(join(root, file), join(out, file));
-  console.log(`copied ${file}`);
+for (const [source, target] of FILES) {
+  cpSync(join(root, source), join(out, target));
+  console.log(`copied ${source} -> ${target}`);
 }
 
 console.log(`\npublic/ ready — ${FILES.length} files`);
