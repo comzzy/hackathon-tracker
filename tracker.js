@@ -987,3 +987,121 @@ document.addEventListener("keydown", (event) => {
 loadState();
 syncUi();
 render();
+
+/* ------------------------------------------------------- motion (rebuild) */
+/* Snow preview rebuild: snowfall, hero parallax, live countdown, deadline
+   ticker, scroll-reveal and card stagger. Nothing here changes the data,
+   the storage key, or any tracker behaviour above. If motion is disabled
+   or this block fails, the tracker still renders in full. */
+(function motion() {
+  try {
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add("js-motion");
+    if (reduceMotion) return;
+
+    /* Snowfall — light, fixed, pointer-transparent, aria-hidden in HTML. */
+    const snowfall = el("snowfall");
+    if (snowfall) {
+      for (let i = 0; i < 26; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowfall__flake";
+        const size = 3 + Math.random() * 5;
+        flake.style.width = `${size}px`;
+        flake.style.height = `${size}px`;
+        flake.style.left = `${Math.random() * 100}%`;
+        flake.style.opacity = String(0.35 + Math.random() * 0.55);
+        flake.style.animationDuration = `${9 + Math.random() * 12}s, ${2 + Math.random() * 3}s`;
+        flake.style.animationDelay = `${-Math.random() * 18}s, 0s`;
+        snowfall.appendChild(flake);
+      }
+    }
+
+    /* Hero parallax — moves the media frame, never the text, so no line
+       can drift or clip. */
+    const heroMedia = document.querySelector(".hero__media");
+    if (heroMedia) {
+      let ticking = false;
+      const onScroll = () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, 600);
+          heroMedia.style.transform = `translateY(${y * 0.08}px)`;
+          ticking = false;
+        });
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    /* Deadline ticker — built from the same HACKATHONS data, duplicated
+       once for a seamless loop. */
+    const track = el("tickerTrack");
+    if (track) {
+      const items = [...HACKATHONS]
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .map(
+          (h) =>
+            `<span class="ticker__item"><b>${escapeHtml(h.name)}</b> — ${escapeHtml(
+              formatDate(h.date),
+            )}${h.prize ? ` · <i>${escapeHtml(h.prize)}</i>` : ""}</span>`,
+        )
+        .join('<span class="ticker__item" aria-hidden="true">✦</span>');
+      track.innerHTML = items + '<span class="ticker__item" aria-hidden="true">✦</span>' + items;
+    }
+
+    /* Live countdown to the next deadline, ticking every second. */
+    const cd = { d: el("heroCdD"), h: el("heroCdH"), m: el("heroCdM"), s: el("heroCdS") };
+    const note = el("heroCdNote");
+    const nextLinkBtn = el("heroNextLink");
+    const tick = () => {
+      const upcoming = [...HACKATHONS]
+        .map((h) => ({ h, end: new Date(`${h.date}T23:59:59`) }))
+        .filter((x) => x.end.getTime() > Date.now())
+        .sort((a, b) => a.end - b.end)[0];
+      if (!upcoming || !cd.d) return;
+      const diff = Math.max(0, upcoming.end.getTime() - Date.now());
+      cd.d.textContent = String(Math.floor(diff / 86400000));
+      cd.h.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
+      cd.m.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
+      cd.s.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
+      if (note) {
+        note.textContent = `Until ${upcoming.h.name} — ${formatDate(upcoming.h.date)}${
+          upcoming.h.prize ? ` · ${upcoming.h.prize}` : ""
+        }`;
+      }
+      if (nextLinkBtn) {
+        const live = el("nextLink");
+        if (live && live.href) nextLinkBtn.href = live.href;
+      }
+    };
+    tick();
+    setInterval(tick, 1000);
+
+    /* Scroll-reveal for sections; cards get a stagger on each render. */
+    const observer = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-inview");
+            observer.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.12 },
+    );
+    const watch = (root) => {
+      root.querySelectorAll(".pulse__card, .month, .week, .hero__content").forEach((node) => {
+        if (!node.classList.contains("reveal")) {
+          node.classList.add("reveal");
+          observer.observe(node);
+        }
+      });
+      root.querySelectorAll(".card").forEach((node, i) => {
+        node.style.animationDelay = `${Math.min(i % 12, 11) * 45}ms`;
+      });
+    };
+    watch(document);
+    new MutationObserver(() => watch(board)).observe(board, { childList: true, subtree: true });
+  } catch {
+    /* Motion is decoration — never let it break the tracker. */
+  }
+})();

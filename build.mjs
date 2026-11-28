@@ -5,7 +5,7 @@
  * The hackathon tracker is the site root.
  */
 import { cpSync, mkdirSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
@@ -15,13 +15,16 @@ const FILES = [
   ["hackathons.html", "index.html"],
   ["tracker.css", "tracker.css"],
   ["tracker.js", "tracker.js"],
+  ["assets/hero.jpg", "assets/hero.jpg"],
 ];
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
 for (const [source, target] of FILES) {
-  cpSync(join(root, source), join(out, target));
+  const dest = join(out, target);
+  mkdirSync(dirname(dest), { recursive: true });
+  cpSync(join(root, source), dest);
   console.log(`copied ${source} -> ${target}`);
 }
 

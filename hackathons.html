@@ -5,15 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Hackathon tracker — deadlines, countdowns, status and notes for every builder opportunity from November 2026 to January 2027."
+      content="Hackathon Tracker — 23 builder opportunities, Nov 2026 to Jan 2027. Every deadline, prize, countdown and status in one place."
     />
-    <meta name="theme-color" content="#08090d" />
+    <meta name="theme-color" content="#f7f9fb" />
     <title>Hackathon Tracker — Nov 2026 → Jan 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="tracker.css" />
     <script src="tracker.js" defer></script>
   </head>
   <body>
-    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
 
     <header class="masthead">
       <div class="masthead__inner">
@@ -35,6 +41,49 @@
         </div>
       </div>
     </header>
+
+    <section class="hero" aria-label="Hackathon Tracker — overview">
+      <div class="hero__media">
+        <img
+          id="heroImage"
+          src="assets/hero.jpg"
+          alt="A man in a long beige coat walking away across a vast snowy landscape"
+          width="1600"
+          height="1067"
+          fetchpriority="high"
+        />
+        <div class="hero__sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+        <p class="hero__caption">One road, 23 deadlines — Nov 2026 → Jan 2027</p>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">23 hackathons · Nov 2026 → Jan 2027</p>
+        <h2 class="hero__heading">Every deadline,<br />in <em>one clear view.</em></h2>
+        <p class="hero__lede">
+          The Hackathon Tracker keeps all 23 builder opportunities in one place — their
+          deadlines, prize pools, and your status for each one — so nothing closes
+          while you are looking the other way.
+        </p>
+
+        <ul class="hero__countdown" aria-label="Countdown to the next deadline">
+          <li><b id="heroCdD">—</b><span>Days</span></li>
+          <li><b id="heroCdH">—</b><span>Hours</span></li>
+          <li><b id="heroCdM">—</b><span>Minutes</span></li>
+          <li><b id="heroCdS">—</b><span>Seconds</span></li>
+        </ul>
+        <p class="hero__countdown-note" id="heroCdNote">Counting down to the next deadline…</p>
+
+        <div class="hero__actions">
+          <a class="btn btn--tan" href="#board">See all 23 hackathons</a>
+          <a class="btn" href="#nextTitle" id="heroNextLink">Jump to the next deadline</a>
+        </div>
+        <a class="hero__scroll" href="#board">Scroll ↓</a>
+      </div>
+    </section>
+
+    <div class="ticker" aria-label="Upcoming deadlines">
+      <div class="ticker__track" id="tickerTrack"></div>
+    </div>
 
     <section class="pulse" aria-label="Overview">
       <article class="pulse__card pulse__card--next">
