@@ -3,7 +3,9 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL(".", import.meta.url));
+// Serves the built tracker in ./public (produced by `node build.mjs`).
+// Run with `npm run dev` / `npm start`, which builds first.
+const root = fileURLToPath(new URL("public/", import.meta.url));
 const port = Number(process.env.PORT || 4173);
 const mimeTypes = {
   ".css": "text/css; charset=utf-8",
@@ -17,6 +19,12 @@ const mimeTypes = {
 
 const server = createServer((request, response) => {
   const requestPath = decodeURIComponent((request.url || "/").split("?")[0]);
+  // The tracker used to live at /hackathons.html; it is now the site root.
+  if (requestPath === "/hackathons.html") {
+    response.writeHead(308, { Location: "/" });
+    response.end();
+    return;
+  }
   const safePath = normalize(requestPath).replace(/^(\.\.(\/|\\|$))+/, "");
   let filePath = join(root, safePath === "/" ? "index.html" : safePath);
 
@@ -34,5 +42,5 @@ const server = createServer((request, response) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  console.log(`CyOps motion experience running at http://127.0.0.1:${port}`);
+  console.log(`Hackathon Tracker running at http://127.0.0.1:${port}`);
 });

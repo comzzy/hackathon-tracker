@@ -1,13 +1,13 @@
 {
-  "name": "cyops-motion-experience",
+  "name": "hackathon-tracker",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "A 32-second motion-led CyOps product experience.",
+  "description": "Hackathon Tracker — deadlines, countdowns, status and notes for builder opportunities, Nov 2026 to Jan 2027.",
   "scripts": {
-    "dev": "node server.mjs",
-    "start": "node server.mjs",
+    "dev": "npm run build && node server.mjs",
+    "start": "npm run build && node server.mjs",
     "build": "node build.mjs",
-    "check": "node --check app.js && node --check server.mjs && node --check tracker.js"
+    "check": "node --check server.mjs && node --check tracker.js"
   }
 }

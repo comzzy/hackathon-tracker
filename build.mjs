@@ -2,8 +2,7 @@
  * Assemble the deployable static site into ./public.
  * Vercel serves ./public as the deployment output (see vercel.json).
  *
- * The hackathon tracker is the site root. The CyOps motion experience
- * (index.html, styles.css, app.js) stays in the repo but is not published.
+ * The hackathon tracker is the site root.
  */
 import { cpSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";

@@ -1,15 +1,7 @@
-# CyOps motion experience
+# Hackathon Tracker — Nov 2026 → Jan 2027
 
-A dependency-free, 32-second motion-led product experience built around CyOps' core capabilities:
-
-- Ask CyOps in natural language
-- Reusable skills for repeatable work
-- Parallel agents and task progress
-- Scheduled background work
-- GitHub, Vercel, file, shell, and git integrations
-- An isolated project workspace
-- Human approval before external actions
-- An original generated score and interface sound effects
+A dependency-free tracker for every hackathon and builder opportunity in the
+Nov 2026 → Jan 2027 window.
 
 ## Run locally
 
@@ -17,22 +9,7 @@ A dependency-free, 32-second motion-led product experience built around CyOps' c
 npm run dev
 ```
 
-Then open `http://127.0.0.1:4173`.
-
-Use the bottom timeline to jump between scenes. Press **Space** to play or pause, use the arrow keys to seek, and press **S** to toggle sound. Audio begins only after a user gesture, as required by browser autoplay policies.
-
-The experience is entirely self-contained and uses system fonts, CSS/SVG visuals, and the Web Audio API. It does not use the reference video or its assets.
-
----
-
-# Hackathon Tracker — Nov 2026 → Jan 2027
-
-A dependency-free tracker for every hackathon and builder opportunity in the
-Nov 2026 → Jan 2027 window. It is served by the same static site as the motion
-experience, so there is no build step and no dependencies.
-
-Open it at `http://127.0.0.1:4173/hackathons.html`, or click **Tracker** in the
-top bar of the motion experience.
+Then open `http://127.0.0.1:4173` — the tracker is the site root.
 
 ## Deploy
 
@@ -47,8 +24,7 @@ redeploys it.
 `vercel.json` sets the build to `node build.mjs` with the output directory
 `public`, so Vercel builds the same static bundle that `npm run build`
 produces locally. `build.mjs` publishes the tracker as the site root
-(`public/index.html`). The CyOps motion experience stays in the repo but is not
-published — add it back to `FILES` in `build.mjs` if you want it live again.
+(`public/index.html`).
 
 Note: the team-scoped alias `hackathon-tracker-kane-08c1.vercel.app` sits behind
 the team's Vercel Authentication, so the personal alias above is the one to share.
@@ -95,6 +71,9 @@ recomputes automatically.
 
 ## Files
 
-- `hackathons.html` — the tracker page
+- `hackathons.html` — the tracker page (published as the site root)
 - `tracker.css` — tracker styles
 - `tracker.js` — list data, countdowns, filters, persistence, exports
+- `build.mjs` — copies the tracker files into `public/` for deployment
+- `server.mjs` — local static server for `public/` (`npm run dev`)
+- `vercel.json` — Vercel build/output settings
