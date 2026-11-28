@@ -985,16 +985,17 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ------------------------------------------------- motion layer */
-/* Scroll-reveal + real canvas snow + a man walking towards the viewer.
+/* Scroll-reveal + real canvas snow + a man walking down the snow road.
    Motion only: no layout, copy, data or storage changes. Reveal styles
-   live under html.motion in tracker.css, so without JS — or with reduced
-   motion — everything is simply visible. The localStorage key is
+   live under html.motion in tracker.css, so without JS - or with reduced
+   motion - everything is simply visible. The localStorage key is
    untouched (cyops.hackathon-tracker.v1).
-   The landscape photo is deliberately still — no drift, no parallax.
-   The MAN walks: a front-facing figure in the hero whose legs step,
-   arms swing, body bobs and coat sways (CSS, in tracker.css), growing
-   slowly larger as he comes towards the front, while real canvas snow
-   falls over the whole scene. */
+   The hero is a video of the ORIGINAL man from the preview - back
+   view, beige coat, unchanged - walking normally away down the snow
+   road from where he is. He is not turned around and not redrawn.
+   The video is assembled from base64 chunks and loops
+   natively (initHeroVideo), and real canvas snow falls over
+   the whole scene. */
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
@@ -1132,12 +1133,49 @@ function initSnow() {
   start();
 }
 
+
+/* Hero video: the original man walking down the snow road. It loops
+   natively - no fade at the loop point, because fading the video out
+   left the hero blank white for a beat every loop. The jump at the
+   loop point (far man back to medium man, same snow road) is brief
+   and the scene never goes blank. With reduced motion the video is
+   paused on its first frame (the original photo). */
+function initHeroVideo() {
+  const video = document.querySelector(".hero__video");
+  if (!video) return;
+  if (prefersReducedMotion) {
+    video.removeAttribute("autoplay");
+    video.pause();
+    return;
+  }
+  /* The walking video is stored as four small base64 text chunks
+     (assets/hero-walk-*.txt) so it can be deployed as text files.
+     Assemble them into a data URI, then play and loop. Until it
+     loads, the video's poster - the original photo of the man -
+     is what shows, so the hero is never blank. */
+  const parts = (video.dataset.videoParts || "").split(",").filter(Boolean);
+  if (parts.length) {
+    Promise.all(parts.map((part) => fetch(part).then((r) => r.text())))
+      .then((chunks) => {
+        video.src = "data:video/mp4;base64," + chunks.join("");
+        video.loop = true;
+        return video.play();
+      })
+      .catch(() => {});
+  } else {
+    video.loop = true;
+    video.play().catch(() => {});
+  }
+}
+
 function initMotion() {
   if (prefersReducedMotion) {
     document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-in"));
+    initHeroVideo();
     return;
   }
   document.documentElement.classList.add("motion");
+  initHeroVideo();
   initSnow();
 
   /* Static sections reveal too, not just the rendered board. */
