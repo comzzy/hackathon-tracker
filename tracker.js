@@ -493,7 +493,7 @@ function entryMarkup(item) {
       : `<p class="entry__when"><b>${approxMark}${urgencyInfo.label}</b> — ${escapeHtml(deadline)}</p>`;
 
   return `
-    <article class="entry${saved.starred ? " is-starred" : ""}${DECIDED.has(saved.status) ? " is-done" : ""}" data-id="${item.id}">
+    <article class="entry reveal${saved.starred ? " is-starred" : ""}${DECIDED.has(saved.status) ? " is-done" : ""}" data-id="${item.id}">
       <div class="entry__date" aria-hidden="true">
         <span class="entry__day">${date.getDate()}</span>
         <span class="entry__month">${MONTHS[date.getMonth()].slice(0, 3)}</span>
@@ -536,7 +536,7 @@ function renderList(items) {
     .map(([key, group]) => {
       const deadlines = group.map((item) => item.date).sort((a, b) => parseISO(a) - parseISO(b)).map((value) => formatDate(value));
       return `
-        <section class="season">
+        <section class="season reveal">
           <header class="season__head">
             <h2 class="season__title">${monthLabel(key)}</h2>
             <span class="season__count">${group.length} ${group.length === 1 ? "hackathon" : "hackathons"}</span>
@@ -563,7 +563,7 @@ function renderTimeline(items) {
       ${[...groups.entries()]
         .map(
           ([key, group]) => `
-        <section class="week-group">
+        <section class="week-group reveal">
           <header class="week-group__head">
             <h2 class="week-group__title">${weekLabel(key)}</h2>
             <span class="week-group__count">${group.length} ${group.length === 1 ? "deadline" : "deadlines"}</span>
@@ -637,6 +637,7 @@ function render() {
   board.hidden = items.length === 0;
   emptyState.hidden = items.length > 0;
   renderStats(items);
+  observeReveals();
 }
 
 /* -------------------------------------------------------------------- toast */
@@ -983,16 +984,96 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+/* ------------------------------------------------- motion layer */
+/* Hero parallax + scroll-reveal. Motion only: no layout, copy, data or
+   storage changes. Reveal styles live under html.motion in tracker.css,
+   so without JS — or with reduced motion — everything is simply visible.
+   The localStorage key is untouched (cyops.hackathon-tracker.v1). */
+
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let revealObserver = null;
+
+function observeReveals() {
+  const nodes = document.querySelectorAll(".reveal:not(.is-in)");
+  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+    nodes.forEach((node) => node.classList.add("is-in"));
+    return;
+  }
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-in");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -6% 0px" },
+    );
+  }
+  nodes.forEach((node) => {
+    /* Stagger cards inside a group so they arrive one after another. */
+    if (node.classList.contains("entry") && node.parentElement) {
+      const index = Array.from(node.parentElement.children).indexOf(node);
+      node.style.transitionDelay = `${(index % 4) * 60}ms`;
+    }
+    revealObserver.observe(node);
+  });
+}
+
+function initMotion() {
+  if (prefersReducedMotion) {
+    document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-in"));
+    return;
+  }
+  document.documentElement.classList.add("motion");
+
+  /* Static sections reveal too, not just the rendered board. */
+  [".brand", ".hero", ".intro", ".next", ".summary", ".standing", ".finder", ".footer"].forEach(
+    (selector) => {
+      const node = document.querySelector(selector);
+      if (node) node.classList.add("reveal");
+    },
+  );
+  observeReveals();
+
+  /* Slow hero parallax on scroll: the image drifts a few pixels against
+     the page, scaled up slightly so the edges never show. rAF-throttled,
+     passive listener, and skipped entirely while the hero is off-screen. */
+  const hero = document.querySelector(".hero");
+  const heroImg = hero ? hero.querySelector("img") : null;
+  if (hero && heroImg) {
+    let ticking = false;
+    const parallax = () => {
+      ticking = false;
+      const rect = hero.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.05;
+      const clamped = Math.max(-14, Math.min(14, offset));
+      heroImg.style.transform = `scale(1.08) translateY(${clamped}px)`;
+    };
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(parallax);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    parallax();
+  }
+}
+
 /* --------------------------------------------------------------------- boot */
 
 loadState();
 syncUi();
+initMotion();
 render();
 
 /* ------------------------------------------------- next countdown */
-/* One quiet line under the next deadline, ticking once a second.
-   No snowfall, no ticker, no parallax, no reveals — the page is still,
-   the way the preview is still. */
+/* One quiet line under the next deadline, ticking once a second. */
 (function nextCountdown() {
   const node = el("nextCountdown");
   if (!node) return;
