@@ -1,8 +1,11 @@
 /* Hackathon Tracker — fresh build from the snow preview only.
    Pale snow white, icy blue-grey, black ink, one beige-tan accent.
    Thin elegant serif for headings and names, plain sans for the rest.
-   Single quiet column. Hairlines, not cards. Nothing is truncated,
-   elided or clipped: every line wraps in full on desktop and mobile.
+   Single quiet column on mobile; on desktop (1024px+) the page widens
+   to 1180px and the entries sit in an aligned 2-column grid, so the
+   page fills the screen instead of hanging in the middle.
+   Nothing is truncated, elided or clipped: every line wraps in full
+   on desktop and mobile.
    No ellipsis, no line-clamp, no nowrap on text, no fixed heights. */
 :root {
   color-scheme: light;
@@ -49,7 +52,7 @@ button, a, input, select, textarea {
 
 ::selection { background: var(--tan-soft); color: var(--ink); }
 
-a { color: var(--tan-deep); text-decoration: underline; text-underline-offset: 3px; }
+a { color: var(--tan-deep); text-decoration: underline; text-underline-offset: 3px; transition: color 0.2s ease; }
 a:hover { color: var(--ink); }
 
 :focus-visible {
@@ -85,8 +88,7 @@ a:hover { color: var(--ink); }
   width: 72px;
   height: 72px;
   margin: 0 auto;
-}
-.brand__word {
+}.brand__word {
   margin: 14px 0 0;
   font-family: var(--serif);
   font-size: clamp(34px, 7vw, 46px);
@@ -105,7 +107,7 @@ a:hover { color: var(--ink); }
 }
 
 /* ------------------------------------------------------------------ hero */
-.hero { margin: 28px 0 0; }
+.hero { position: relative; margin: 28px 0 0; overflow: hidden; }
 .hero img {
   width: 100%;
   height: auto;
@@ -113,6 +115,23 @@ a:hover { color: var(--ink); }
   object-fit: cover;
   object-position: 50% 55%;
   border: 1px solid var(--line);
+  will-change: transform;
+}
+/* Gentle snowfall drifting over the hero only — pure CSS, no layout cost. */
+.hero__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.2px, transparent 1.8px);
+  background-size: 90px 90px, 140px 140px;
+  background-position: 0 0, 40px 60px;
+  animation: snowFall 22s linear infinite;
+  opacity: 0.7;
+}
+@keyframes snowFall {
+  to { background-position: 0 360px, 40px 420px; }
 }
 
 /* ----------------------------------------------------------------- intro */
@@ -254,8 +273,9 @@ a:hover { color: var(--ink); }
   cursor: pointer;
   text-decoration: none;
   white-space: normal;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
-.textlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.textlink:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; transform: translateY(-1px); }
 .textlink.is-active { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--tan); text-decoration-thickness: 2px; }
 .textlink--quiet { color: var(--faint); font-size: 13px; }
 
@@ -291,7 +311,9 @@ a:hover { color: var(--ink); }
   gap: 6px 18px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s ease, transform 0.25s ease;
 }
+.entry:hover { background-color: var(--paper); }
 .entry.is-done { opacity: 0.62; }
 .entry__date { padding-top: 4px; text-align: left; }
 .entry__day {
@@ -466,6 +488,48 @@ a:hover { color: var(--ink); }
 }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 
+/* ------------------------------------------------------------ motion layer */
+/* Motion only — no layout, colour, copy or sizing changes here.
+   Reveal state is driven by a --rise custom property so the hover lift
+   (also --rise) never fights the reveal transform. Reveal styles only
+   apply under html.motion, which tracker.js adds when motion is allowed;
+   without JS, or with reduced motion, everything is simply visible. */
+html.motion .reveal {
+  --rise: 16px;
+  opacity: 0;
+  transform: translateY(var(--rise));
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+html.motion .reveal.is-in { opacity: 1; --rise: 0px; }
+html.motion .entry.reveal.is-in:hover { --rise: -2px; }
+
+/* Slow, quiet float for the logo mark. */
+html.motion .brand__mark { animation: markFloat 7s ease-in-out infinite; }
+@keyframes markFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* ------------------------------------------------------------- desktop */
+/* Wide screens use the width: a wider page, a wider hero, and the
+   entries in an aligned 2-column grid. Mobile is untouched — it stays
+   a single column (see the max-width block below). */
+@media (min-width: 1024px) {
+  .page { max-width: 1180px; padding: 0 40px; }
+  .brand__word { font-size: 54px; }
+  .hero img { aspect-ratio: auto; height: 520px; object-position: 50% 60%; }
+  .entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 36px;
+    align-items: start;
+  }
+  .entry { align-content: start; }
+}
+@media (min-width: 1500px) {
+  .page { max-width: 1320px; }
+}
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 560px) {
   .page { padding: 0 18px; }
@@ -484,6 +548,9 @@ a:hover { color: var(--ink); }
 /* ------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .page { animation: none; }
+  .hero__snow, .brand__mark { animation: none !important; }
+  html.motion .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
 
 /* ------------------------------------------------------------------ print */
