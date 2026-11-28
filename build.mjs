@@ -15,7 +15,7 @@ const FILES = [
   ["hackathons.html", "index.html"],
   ["tracker.css", "tracker.css"],
   ["tracker.js", "tracker.js"],
-  ["assets/hero.jpg", "assets/hero.jpg"],
+  ["assets/hero.svg", "assets/hero.svg"],
 ];
 
 rmSync(out, { recursive: true, force: true });

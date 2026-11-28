@@ -33,7 +33,7 @@ the team's Vercel Authentication, so the personal alias above is the one to shar
 
 Rebuilt end to end from the snow preview (28 Nov 2026): pale snow white and
 icy blue-grey, black ink, thin serif headings, and a single beige-tan accent
-taken from the coat in the hero image. The hero is `assets/hero.jpg` — the
+taken from the coat in the hero image. The hero is `assets/hero.svg` — the
 same snowy landscape, with a man in a beige coat in the same position, and no
 text on the image at all. All copy on the site is about the Hackathon Tracker.
 
@@ -41,7 +41,9 @@ Motion runs end to end, never as decoration on a static page: falling snow,
 a slow Ken Burns drift and scroll parallax on the hero, twinkling sparkles,
 a scrolling deadline ticker, a live per-second countdown, scroll-reveal
 sections, staggered card entrances, animated pipeline bars, and hover lift
-on cards and buttons. `prefers-reduced-motion` turns it all off.
+on cards and buttons. `prefers-reduced-motion` turns it all off. The hero
+image is stored as `assets/hero.svg` — an SVG wrapper embedding the
+generated photo — because the GitHub connector only pushes text files.
 
 Nothing is truncated or clipped on desktop or mobile: every heading, card,
 prize, date, countdown and button wraps in full — no ellipsis, no
@@ -92,7 +94,7 @@ recomputes automatically.
 - `hackathons.html` — the tracker page (published as the site root)
 - `tracker.css` — tracker styles, snow palette, motion, desktop + mobile
 - `tracker.js` — list data, countdowns, filters, persistence, exports, motion
-- `assets/hero.jpg` — hero image: man in a beige coat in the snow, no text
+- `assets/hero.svg` — hero image: man in a beige coat in the snow, no text (SVG wrapper embedding the photo)
 - `build.mjs` — copies the tracker files into `public/` for deployment
 - `server.mjs` — local static server for `public/` (`npm run dev`)
 - `vercel.json` — Vercel build/output settings
