@@ -5,184 +5,138 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Hackathon Tracker — 23 builder opportunities, Nov 2026 to Jan 2027. Every deadline, prize, countdown and status in one place."
+      content="Hackathon Tracker — 23 hackathons and builder programmes, November 2026 to January 2027, with their deadlines, prizes, and where each one stands."
     />
-    <meta name="theme-color" content="#f7f9fb" />
+    <meta name="theme-color" content="#fbfcfd" />
     <title>Hackathon Tracker — Nov 2026 → Jan 2027</title>
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="tracker.css" />
     <script src="tracker.js" defer></script>
   </head>
   <body>
-    <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+    <div class="page">
+      <header class="brand">
+        <img class="brand__mark" src="assets/logo.svg" alt="" width="72" height="72" />
+        <p class="brand__word">Hackathon Tracker</p>
+        <p class="brand__dates">November 2026 — January 2027</p>
+      </header>
 
-    <header class="masthead">
-      <div class="masthead__inner">
-        <div class="masthead__id">
-          <span class="masthead__mark" aria-hidden="true">HT</span>
-          <div class="masthead__names">
-            <h1 class="masthead__title">Hackathon Tracker</h1>
-            <p class="masthead__sub">
-              Builder opportunities · Nov 2026 → Jan 2027 · <span id="totalCount">23</span> listed
-            </p>
-          </div>
-        </div>
-        <div class="masthead__actions">
-          <button class="btn" id="copyMarkdown" type="button">Copy markdown</button>
-          <button class="btn" id="exportJson" type="button">Export JSON</button>
-          <button class="btn" id="exportIcs" type="button">Calendar .ics</button>
-          <button class="btn btn--ghost" id="importJson" type="button">Import</button>
-          <input type="file" id="importFile" accept="application/json,.json" hidden />
-        </div>
-      </div>
-    </header>
-
-    <section class="hero" aria-label="Hackathon Tracker — overview">
-      <div class="hero__media">
+      <figure class="hero">
         <img
-          id="heroImage"
           src="assets/hero.svg"
           alt="A man in a long beige coat walking away across a vast snowy landscape"
-          width="1600"
-          height="1067"
+          width="1280"
+          height="1081"
           fetchpriority="high"
         />
-        <div class="hero__sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
-        <p class="hero__caption">One road, 23 deadlines — Nov 2026 → Jan 2027</p>
-      </div>
+      </figure>
 
-      <div class="hero__content">
-        <p class="hero__eyebrow">23 hackathons · Nov 2026 → Jan 2027</p>
-        <h2 class="hero__heading">Every deadline,<br />in <em>one clear view.</em></h2>
-        <p class="hero__lede">
-          The Hackathon Tracker keeps all 23 builder opportunities in one place — their
-          deadlines, prize pools, and your status for each one — so nothing closes
-          while you are looking the other way.
-        </p>
+      <p class="intro">
+        Twenty-three hackathons and builder programmes, <span id="totalCount">23</span> in all,
+        from November 2026 to January 2027 — their deadlines, their prizes, and where
+        each one stands.
+      </p>
 
-        <ul class="hero__countdown" aria-label="Countdown to the next deadline">
-          <li><b id="heroCdD">—</b><span>Days</span></li>
-          <li><b id="heroCdH">—</b><span>Hours</span></li>
-          <li><b id="heroCdM">—</b><span>Minutes</span></li>
-          <li><b id="heroCdS">—</b><span>Seconds</span></li>
-        </ul>
-        <p class="hero__countdown-note" id="heroCdNote">Counting down to the next deadline…</p>
+      <section class="next" aria-label="Next deadline">
+        <p class="label">Next deadline</p>
+        <h2 class="next__name" id="nextTitle">—</h2>
+        <p class="next__meta" id="nextMeta">—</p>
+        <p class="next__count" id="nextCountdown"></p>
+        <p class="next__link"><a id="nextLink" href="#" target="_blank" rel="noopener noreferrer">Open listing ↗</a></p>
+      </section>
 
-        <div class="hero__actions">
-          <a class="btn btn--tan" href="#board">See all 23 hackathons</a>
-          <a class="btn" href="#nextTitle" id="heroNextLink">Jump to the next deadline</a>
-        </div>
-        <a class="hero__scroll" href="#board">Scroll ↓</a>
-      </div>
-    </section>
+      <p class="summary">
+        <span id="statOpen">0</span> still open ·
+        <span id="statWeek">0</span> close in the next 7 days ·
+        <span id="statOverdue">0</span> overdue.
+      </p>
 
-    <div class="ticker" aria-label="Upcoming deadlines">
-      <div class="ticker__track" id="tickerTrack"></div>
-    </div>
+      <section class="standing" aria-label="Where things stand">
+        <p class="label">Where things stand</p>
+        <div id="standing"></div>
+      </section>
 
-    <section class="pulse" aria-label="Overview">
-      <article class="pulse__card pulse__card--next">
-        <p class="pulse__label">Next deadline</p>
-        <p class="pulse__value pulse__value--name" id="nextTitle">—</p>
-        <p class="pulse__meta" id="nextMeta">—</p>
-        <a class="pulse__link" id="nextLink" href="#" target="_blank" rel="noopener noreferrer">Open listing ↗</a>
-      </article>
-      <article class="pulse__card">
-        <p class="pulse__label">Still open</p>
-        <p class="pulse__value" id="statOpen">0</p>
-        <p class="pulse__meta">deadline ahead and undecided</p>
-      </article>
-      <article class="pulse__card">
-        <p class="pulse__label">Next 7 days</p>
-        <p class="pulse__value" id="statWeek">0</p>
-        <p class="pulse__meta">closing inside a week</p>
-      </article>
-      <article class="pulse__card">
-        <p class="pulse__label">Overdue</p>
-        <p class="pulse__value" id="statOverdue">0</p>
-        <p class="pulse__meta">passed, still undecided</p>
-      </article>
-      <article class="pulse__card pulse__card--pipeline">
-        <p class="pulse__label">Pipeline</p>
-        <div class="pipeline" id="pipeline"></div>
-      </article>
-    </section>
-
-    <div class="toolbar" role="search">
-      <div class="toolbar__row">
-        <div class="search">
-          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="11" cy="11" r="6.5" />
-            <path d="m16 16 4 4" />
-          </svg>
+      <div class="finder" role="search">
+        <label class="finder__search">
+          <span class="finder__label">Search</span>
           <input
             id="search"
             type="search"
-            placeholder="Search hackathons, hosts, tracks, notes…"
+            placeholder="Search names, hosts, tracks, notes…"
             aria-label="Search hackathons"
             autocomplete="off"
           />
-          <kbd class="search__kbd">/</kbd>
-        </div>
-
-        <label class="field">
-          <span class="field__label">Window</span>
-          <select id="windowFilter">
-            <option value="any">Any time</option>
-            <option value="7">Next 7 days</option>
-            <option value="14">Next 14 days</option>
-            <option value="30">Next 30 days</option>
-            <option value="overdue">Overdue</option>
-            <option value="passed">Past deadlines</option>
-          </select>
         </label>
 
-        <label class="field">
-          <span class="field__label">Sort</span>
-          <select id="sort">
-            <option value="deadline">Deadline — soonest</option>
-            <option value="starred">Shortlist first</option>
-            <option value="name">Name — A to Z</option>
-            <option value="status">Status</option>
-          </select>
-        </label>
+        <div class="finder__row">
+          <label class="finder__field">
+            <span class="finder__label">Window</span>
+            <select id="windowFilter">
+              <option value="any">Any time</option>
+              <option value="7">Next 7 days</option>
+              <option value="14">Next 14 days</option>
+              <option value="30">Next 30 days</option>
+              <option value="overdue">Overdue</option>
+              <option value="passed">Past deadlines</option>
+            </select>
+          </label>
 
-        <div class="chips chips--view" role="group" aria-label="View">
-          <button class="chip-btn is-active" type="button" data-view="list">List</button>
-          <button class="chip-btn" type="button" data-view="timeline">Timeline</button>
+          <label class="finder__field">
+            <span class="finder__label">Sort</span>
+            <select id="sort">
+              <option value="deadline">Deadline — soonest</option>
+              <option value="starred">Shortlist first</option>
+              <option value="name">Name — A to Z</option>
+              <option value="status">Status</option>
+            </select>
+          </label>
+
+          <p class="finder__views" role="group" aria-label="View">
+            <button class="textlink is-active" type="button" data-view="list">List</button>
+            <span aria-hidden="true">·</span>
+            <button class="textlink" type="button" data-view="timeline">Timeline</button>
+          </p>
         </div>
+
+        <p class="finder__filters" role="group" aria-label="Filter by state">
+          <button class="textlink is-active" type="button" data-filter="all">All</button>
+          <button class="textlink" type="button" data-filter="starred">Shortlist</button>
+          <button class="textlink" type="button" data-filter="open">Open</button>
+          <button class="textlink" type="button" data-filter="building">Building</button>
+          <button class="textlink" type="button" data-filter="submitted">Submitted</button>
+          <button class="textlink" type="button" data-filter="done">Decided</button>
+          <button class="textlink" type="button" data-filter="closed">Reg. closed</button>
+        </p>
       </div>
 
-      <div class="chips" role="group" aria-label="Filter by state">
-        <button class="chip-btn is-active" type="button" data-filter="all">All</button>
-        <button class="chip-btn" type="button" data-filter="starred">Shortlist</button>
-        <button class="chip-btn" type="button" data-filter="open">Open</button>
-        <button class="chip-btn" type="button" data-filter="building">Building</button>
-        <button class="chip-btn" type="button" data-filter="submitted">Submitted</button>
-        <button class="chip-btn" type="button" data-filter="done">Decided</button>
-        <button class="chip-btn" type="button" data-filter="closed">Reg. closed</button>
-      </div>
-    </div>
+      <main class="board" id="board"></main>
 
-    <main class="board" id="board"></main>
-
-    <p class="empty" id="empty" hidden>
-      Nothing matches those filters.
-      <button class="empty__reset" id="resetFilters" type="button">Reset filters</button>
-    </p>
-
-    <footer class="footer">
-      <p>
-        Deadlines follow the organizer pages as listed — confirm the real date before you commit.
-        Progress (status, notes, shortlist) is saved in this browser only.
+      <p class="empty" id="empty" hidden>
+        Nothing matches those filters.
+        <button class="textlink" id="resetFilters" type="button">Reset filters</button>
       </p>
-      <button class="btn btn--ghost btn--small" id="resetAll" type="button">Reset all progress</button>
-    </footer>
+
+      <footer class="footer">
+        <p>
+          Deadlines follow the organizer pages as listed — confirm the real date before you commit.
+          Progress (status, notes, shortlist) is saved in this browser only.
+        </p>
+        <p class="footer__exports">
+          <button class="textlink" id="copyMarkdown" type="button">Copy markdown</button>
+          <button class="textlink" id="exportJson" type="button">Export JSON</button>
+          <button class="textlink" id="exportIcs" type="button">Calendar .ics</button>
+          <button class="textlink" id="importJson" type="button">Import</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </p>
+        <p><button class="textlink textlink--quiet" id="resetAll" type="button">Reset all progress</button></p>
+      </footer>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
   </body>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="Hackathon Tracker — a figure walking across the snow">
+  <!-- Horizon -->
+  <line x1="14" y1="74" x2="106" y2="74" stroke="#14181d" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Snow mound -->
+  <path d="M14 92 Q 38 82 60 90 T 106 88" fill="none" stroke="#c9d8e2" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Stars -->
+  <path d="M84 26 l2.2 5.8 5.8 2.2 -5.8 2.2 -2.2 5.8 -2.2 -5.8 -5.8 -2.2 5.8 -2.2 Z" fill="#a98d5f"/>
+  <path d="M28 34 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5 Z" fill="#a98d5f"/>
+  <!-- Walking figure, seen from behind, in a beige coat -->
+  <circle cx="60" cy="46" r="5" fill="#14181d"/>
+  <path d="M55 54 L65 54 L67.5 74 L52.5 74 Z" fill="#a98d5f"/>
+  <line x1="57" y1="74" x2="56" y2="86" stroke="#14181d" stroke-width="2" stroke-linecap="round"/>
+  <line x1="63" y1="74" x2="64.5" y2="86" stroke="#14181d" stroke-width="2" stroke-linecap="round"/>
+</svg>

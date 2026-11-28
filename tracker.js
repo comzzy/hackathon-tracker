@@ -15,7 +15,7 @@
  *   tags     string[] searchable labels
  *   prize    string   optional prize pool
  *   reg      object   { deadline, closed, note } — registration information
- *   note     string   free-text remark shown on the card
+ *   note     string   free-text remark shown under the entry
  */
 
 const HACKATHONS = [
@@ -479,47 +479,46 @@ function statusOptions(selected) {
   ).join("");
 }
 
-function cardMarkup(item) {
+function entryMarkup(item) {
   const saved = itemState(item);
   const urgencyInfo = urgency(item);
   const registration = registrationState(item);
+  const date = parseISO(item.date);
   const deadline = `${formatDate(item.date)}${item.dateNote ? ` (${item.dateNote})` : ""}`;
   const approxMark = item.approx ? "~" : "";
 
-  const badges = [];
-  badges.push(`<span class="badge badge--${urgencyInfo.tone}">${approxMark}${urgencyInfo.label}</span>`);
-  if (item.approx) badges.push(`<span class="badge badge--approx">Date unconfirmed</span>`);
-  if (item.dateNote) badges.push(`<span class="badge">${escapeHtml(item.dateNote)}</span>`);
-  if (item.prize) badges.push(`<span class="badge badge--prize">${escapeHtml(item.prize)}</span>`);
-  if (registration.closed) badges.push(`<span class="badge badge--closed">${escapeHtml(registration.label)}</span>`);
-  else if (registration.label) badges.push(`<span class="badge">${escapeHtml(registration.label)}</span>`);
-  if (item.note) badges.push(`<span class="badge badge--note">${escapeHtml(item.note)}</span>`);
+  const whenLine =
+    urgencyInfo.key === "overdue"
+      ? `<p class="entry__when entry__when--overdue"><b>${urgencyInfo.label}</b> — ${escapeHtml(deadline)}</p>`
+      : `<p class="entry__when"><b>${approxMark}${urgencyInfo.label}</b> — ${escapeHtml(deadline)}</p>`;
 
   return `
-    <article class="card card--${urgencyInfo.tone}${saved.starred ? " is-starred" : ""}${DECIDED.has(saved.status) ? " is-done" : ""}" data-id="${item.id}">
-      <header class="card__head">
-        <span class="card__index">${String(item.id).padStart(2, "0")}</span>
-        <div class="card__titles">
-          <h3 class="card__name"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a></h3>
-          <p class="card__meta">${escapeHtml(item.host)} · ${escapeHtml(deadline)}</p>
+    <article class="entry${saved.starred ? " is-starred" : ""}${DECIDED.has(saved.status) ? " is-done" : ""}" data-id="${item.id}">
+      <div class="entry__date" aria-hidden="true">
+        <span class="entry__day">${date.getDate()}</span>
+        <span class="entry__month">${MONTHS[date.getMonth()].slice(0, 3)}</span>
+      </div>
+      <div class="entry__body">
+        <h3 class="entry__name"><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.name)}</a></h3>
+        <p class="entry__host">${escapeHtml(item.host)} · ${escapeHtml(formatDate(item.date))}${item.approx ? " (date unconfirmed)" : ""}</p>
+        ${whenLine}
+        ${item.prize ? `<p class="entry__prize">Prize — <b>${escapeHtml(item.prize)}</b></p>` : ""}
+        ${registration.label ? `<p class="entry__reg">${escapeHtml(registration.label)}</p>` : ""}
+        ${item.note ? `<p class="entry__note">${escapeHtml(item.note)}</p>` : ""}
+        <div class="entry__controls">
+          <label class="entry__status">
+            <span>Status</span>
+            <select data-act="status" aria-label="Status for ${escapeHtml(item.name)}">${statusOptions(saved.status)}</select>
+          </label>
+          <button class="textlink entry__save" type="button" data-act="star" aria-pressed="${saved.starred}" aria-label="Shortlist ${escapeHtml(item.name)}">${saved.starred ? "★ Saved" : "☆ Save"}</button>
         </div>
-        <button class="card__star" type="button" data-act="star" aria-pressed="${saved.starred}" title="Shortlist" aria-label="Shortlist ${escapeHtml(item.name)}">★</button>
-      </header>
-
-      <div class="card__badges">${badges.join("")}</div>
-
-      <label class="card__status">
-        <span>Status</span>
-        <select data-act="status" aria-label="Status for ${escapeHtml(item.name)}">${statusOptions(saved.status)}</select>
-      </label>
-
-      <textarea class="card__notes" data-act="notes" rows="2" placeholder="Idea, team, repo link, prize targets…" aria-label="Notes for ${escapeHtml(item.name)}">${escapeHtml(saved.notes)}</textarea>
-
-      <footer class="card__foot">
-        <a class="card__link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open listing ↗</a>
-        <label class="card__reg"><input type="checkbox" data-act="reg" ${registration.closed ? "checked" : ""} /> Registration closed</label>
-        <button class="card__ics" type="button" data-act="ics" title="Add deadline to your calendar">ICS</button>
-      </footer>
+        <textarea class="entry__notes" data-act="notes" rows="1" placeholder="Idea, team, repo link…" aria-label="Notes for ${escapeHtml(item.name)}">${escapeHtml(saved.notes)}</textarea>
+        <div class="entry__actions">
+          <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">Open listing ↗</a>
+          <button class="textlink" type="button" data-act="ics" title="Add deadline to your calendar">Add to calendar</button>
+          <label class="entry__regcheck"><input type="checkbox" data-act="reg" ${registration.closed ? "checked" : ""} /> Registration closed</label>
+        </div>
+      </div>
     </article>`;
 }
 
@@ -537,13 +536,13 @@ function renderList(items) {
     .map(([key, group]) => {
       const deadlines = group.map((item) => item.date).sort((a, b) => parseISO(a) - parseISO(b)).map((value) => formatDate(value));
       return `
-        <section class="month">
-          <header class="month__head">
-            <h2 class="month__name">${monthLabel(key)}</h2>
-            <span class="month__count">${group.length} ${group.length === 1 ? "hackathon" : "hackathons"}</span>
-            <span class="month__ticker mono">${escapeHtml(deadlines[0])} → ${escapeHtml(deadlines[deadlines.length - 1])}</span>
+        <section class="season">
+          <header class="season__head">
+            <h2 class="season__title">${monthLabel(key)}</h2>
+            <span class="season__count">${group.length} ${group.length === 1 ? "hackathon" : "hackathons"}</span>
+            <span class="season__range">${escapeHtml(deadlines[0])} → ${escapeHtml(deadlines[deadlines.length - 1])}</span>
           </header>
-          <div class="grid">${group.map(cardMarkup).join("")}</div>
+          <div class="entries">${group.map(entryMarkup).join("")}</div>
         </section>`;
     })
     .join("");
@@ -560,16 +559,16 @@ function renderTimeline(items) {
   });
 
   return `
-    <div class="timeline">
+    <div class="weeks">
       ${[...groups.entries()]
         .map(
           ([key, group]) => `
-        <section class="week">
-          <header class="week__head">
-            <h2 class="week__label">${weekLabel(key)}</h2>
-            <span class="week__count">${group.length} ${group.length === 1 ? "deadline" : "deadlines"}</span>
+        <section class="week-group">
+          <header class="week-group__head">
+            <h2 class="week-group__title">${weekLabel(key)}</h2>
+            <span class="week-group__count">${group.length} ${group.length === 1 ? "deadline" : "deadlines"}</span>
           </header>
-          <div class="week__list">${group.map(cardMarkup).join("")}</div>
+          <div class="entries">${group.map(entryMarkup).join("")}</div>
         </section>`,
         )
         .join("")}
@@ -598,13 +597,13 @@ function renderStats(items) {
   }));
   const max = Math.max(1, ...counts.map((entry) => entry.count));
 
-  el("pipeline").innerHTML = counts
+  el("standing").innerHTML = counts
     .map(
       (entry) => `
-      <div class="pipeline__row">
+      <div class="standing__row">
         <span>${entry.label}</span>
-        <span class="pipeline__bar"><span class="pipeline__fill" style="width:${(entry.count / max) * 100}%;background:${entry.color}"></span></span>
-        <span class="pipeline__count">${entry.count}</span>
+        <span class="standing__bar"><span class="standing__fill" style="width:${(entry.count / max) * 100}%"></span></span>
+        <span class="standing__count">${entry.count}</span>
       </div>`,
     )
     .join("");
@@ -816,35 +815,37 @@ function importJson(file) {
 
 /* ------------------------------------------------------------------- events */
 
-function updateStar(card, id) {
+function updateStar(entry, id) {
   const saved = state.items[id];
   saved.starred = !saved.starred;
   saveState();
-  card.classList.toggle("is-starred", saved.starred);
-  card.querySelector('[data-act="star"]').setAttribute("aria-pressed", String(saved.starred));
+  entry.classList.toggle("is-starred", saved.starred);
+  const button = entry.querySelector('[data-act="star"]');
+  button.setAttribute("aria-pressed", String(saved.starred));
+  button.textContent = saved.starred ? "★ Saved" : "☆ Save";
   renderStats(visibleItems());
 }
 
-function updateStatus(card, id, value) {
+function updateStatus(entry, id, value) {
   state.items[id].status = value;
   saveState();
-  card.classList.toggle("is-done", DECIDED.has(value));
+  entry.classList.toggle("is-done", DECIDED.has(value));
   renderStats(visibleItems());
 }
 
-function updateRegistration(card, id, closed) {
+function updateRegistration(entry, id, closed) {
   state.items[id].regClosed = closed;
   saveState();
   renderStats(visibleItems());
 }
 
 board.addEventListener("click", (event) => {
-  const card = event.target.closest(".card");
-  if (!card) return;
-  const id = Number(card.dataset.id);
+  const entry = event.target.closest(".entry");
+  if (!entry) return;
+  const id = Number(entry.dataset.id);
   const action = event.target.closest("[data-act]")?.dataset.act;
 
-  if (action === "star") updateStar(card, id);
+  if (action === "star") updateStar(entry, id);
   if (action === "ics") {
     const item = HACKATHONS.find((entry) => entry.id === id);
     download(
@@ -859,13 +860,13 @@ board.addEventListener("click", (event) => {
 let notesTimer = null;
 
 board.addEventListener("change", (event) => {
-  const card = event.target.closest(".card");
-  if (!card) return;
-  const id = Number(card.dataset.id);
+  const entry = event.target.closest(".entry");
+  if (!entry) return;
+  const id = Number(entry.dataset.id);
   const action = event.target.dataset.act;
 
-  if (action === "status") updateStatus(card, id, event.target.value);
-  if (action === "reg") updateRegistration(card, id, event.target.checked);
+  if (action === "status") updateStatus(entry, id, event.target.value);
+  if (action === "reg") updateRegistration(entry, id, event.target.checked);
   if (action === "notes") {
     state.items[id].notes = event.target.value;
     clearTimeout(notesTimer);
@@ -875,8 +876,8 @@ board.addEventListener("change", (event) => {
 
 board.addEventListener("input", (event) => {
   if (event.target.dataset.act !== "notes") return;
-  const card = event.target.closest(".card");
-  const id = Number(card.dataset.id);
+  const entry = event.target.closest(".entry");
+  const id = Number(entry.dataset.id);
   state.items[id].notes = event.target.value;
   clearTimeout(notesTimer);
   notesTimer = setTimeout(saveState, 400);
@@ -988,120 +989,31 @@ loadState();
 syncUi();
 render();
 
-/* ------------------------------------------------------- motion (rebuild) */
-/* Snow preview rebuild: snowfall, hero parallax, live countdown, deadline
-   ticker, scroll-reveal and card stagger. Nothing here changes the data,
-   the storage key, or any tracker behaviour above. If motion is disabled
-   or this block fails, the tracker still renders in full. */
-(function motion() {
-  try {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document.documentElement.classList.add("js-motion");
-    if (reduceMotion) return;
-
-    /* Snowfall — light, fixed, pointer-transparent, aria-hidden in HTML. */
-    const snowfall = el("snowfall");
-    if (snowfall) {
-      for (let i = 0; i < 26; i++) {
-        const flake = document.createElement("span");
-        flake.className = "snowfall__flake";
-        const size = 3 + Math.random() * 5;
-        flake.style.width = `${size}px`;
-        flake.style.height = `${size}px`;
-        flake.style.left = `${Math.random() * 100}%`;
-        flake.style.opacity = String(0.35 + Math.random() * 0.55);
-        flake.style.animationDuration = `${9 + Math.random() * 12}s, ${2 + Math.random() * 3}s`;
-        flake.style.animationDelay = `${-Math.random() * 18}s, 0s`;
-        snowfall.appendChild(flake);
-      }
+/* ------------------------------------------------- next countdown */
+/* One quiet line under the next deadline, ticking once a second.
+   No snowfall, no ticker, no parallax, no reveals — the page is still,
+   the way the preview is still. */
+(function nextCountdown() {
+  const node = el("nextCountdown");
+  if (!node) return;
+  const tick = () => {
+    const upcoming = [...HACKATHONS]
+      .map((h) => ({ h, end: new Date(`${h.date}T23:59:59`) }))
+      .filter((x) => x.end.getTime() > Date.now())
+      .sort((a, b) => a.end - b.end)[0];
+    if (!upcoming) {
+      node.textContent = "Every deadline in this list has passed.";
+      return;
     }
-
-    /* Hero parallax — moves the media frame, never the text, so no line
-       can drift or clip. */
-    const heroMedia = document.querySelector(".hero__media");
-    if (heroMedia) {
-      let ticking = false;
-      const onScroll = () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 600);
-          heroMedia.style.transform = `translateY(${y * 0.08}px)`;
-          ticking = false;
-        });
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-    }
-
-    /* Deadline ticker — built from the same HACKATHONS data, duplicated
-       once for a seamless loop. */
-    const track = el("tickerTrack");
-    if (track) {
-      const items = [...HACKATHONS]
-        .sort((a, b) => a.date.localeCompare(b.date))
-        .map(
-          (h) =>
-            `<span class="ticker__item"><b>${escapeHtml(h.name)}</b> — ${escapeHtml(
-              formatDate(h.date),
-            )}${h.prize ? ` · <i>${escapeHtml(h.prize)}</i>` : ""}</span>`,
-        )
-        .join('<span class="ticker__item" aria-hidden="true">✦</span>');
-      track.innerHTML = items + '<span class="ticker__item" aria-hidden="true">✦</span>' + items;
-    }
-
-    /* Live countdown to the next deadline, ticking every second. */
-    const cd = { d: el("heroCdD"), h: el("heroCdH"), m: el("heroCdM"), s: el("heroCdS") };
-    const note = el("heroCdNote");
-    const nextLinkBtn = el("heroNextLink");
-    const tick = () => {
-      const upcoming = [...HACKATHONS]
-        .map((h) => ({ h, end: new Date(`${h.date}T23:59:59`) }))
-        .filter((x) => x.end.getTime() > Date.now())
-        .sort((a, b) => a.end - b.end)[0];
-      if (!upcoming || !cd.d) return;
-      const diff = Math.max(0, upcoming.end.getTime() - Date.now());
-      cd.d.textContent = String(Math.floor(diff / 86400000));
-      cd.h.textContent = String(Math.floor(diff / 3600000) % 24).padStart(2, "0");
-      cd.m.textContent = String(Math.floor(diff / 60000) % 60).padStart(2, "0");
-      cd.s.textContent = String(Math.floor(diff / 1000) % 60).padStart(2, "0");
-      if (note) {
-        note.textContent = `Until ${upcoming.h.name} — ${formatDate(upcoming.h.date)}${
-          upcoming.h.prize ? ` · ${upcoming.h.prize}` : ""
-        }`;
-      }
-      if (nextLinkBtn) {
-        const live = el("nextLink");
-        if (live && live.href) nextLinkBtn.href = live.href;
-      }
-    };
-    tick();
-    setInterval(tick, 1000);
-
-    /* Scroll-reveal for sections; cards get a stagger on each render. */
-    const observer = new IntersectionObserver(
-      (entries) =>
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-inview");
-            observer.unobserve(entry.target);
-          }
-        }),
-      { threshold: 0.12 },
-    );
-    const watch = (root) => {
-      root.querySelectorAll(".pulse__card, .month, .week, .hero__content").forEach((node) => {
-        if (!node.classList.contains("reveal")) {
-          node.classList.add("reveal");
-          observer.observe(node);
-        }
-      });
-      root.querySelectorAll(".card").forEach((node, i) => {
-        node.style.animationDelay = `${Math.min(i % 12, 11) * 45}ms`;
-      });
-    };
-    watch(document);
-    new MutationObserver(() => watch(board)).observe(board, { childList: true, subtree: true });
-  } catch {
-    /* Motion is decoration — never let it break the tracker. */
-  }
+    const diff = Math.max(0, upcoming.end.getTime() - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor(diff / 3600000) % 24;
+    const m = Math.floor(diff / 60000) % 60;
+    const sec = Math.floor(diff / 1000) % 60;
+    node.textContent =
+      `${d} ${d === 1 ? "day" : "days"}, ${h} ${h === 1 ? "hour" : "hours"}, ` +
+      `${m} ${m === 1 ? "minute" : "minutes"}, ${sec} ${sec === 1 ? "second" : "seconds"} left`;
+  };
+  tick();
+  setInterval(tick, 1000);
 })();
