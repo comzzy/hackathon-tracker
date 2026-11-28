@@ -117,21 +117,41 @@ a:hover { color: var(--ink); }
   border: 1px solid var(--line);
   will-change: transform;
 }
-/* Gentle snowfall drifting over the hero only — pure CSS, no layout cost. */
+/* Clearly visible snowfall over the hero only — pure CSS, no layout cost.
+   Flakes are white with a soft blue-grey rim so they actually read
+   against the white snow (pure white on white was invisible), in three
+   sizes/densities plus a sparser large-flake layer, falling fast
+   enough to see move within a couple of seconds. */
 .hero__snow {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(circle, rgba(255, 255, 255, 0.9) 1px, transparent 1.6px),
-    radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.2px, transparent 1.8px);
-  background-size: 90px 90px, 140px 140px;
-  background-position: 0 0, 40px 60px;
-  animation: snowFall 22s linear infinite;
-  opacity: 0.7;
+    radial-gradient(circle, #ffffff 0 1.8px, rgba(96, 118, 138, 0.55) 1.8px 2.6px, transparent 3.2px),
+    radial-gradient(circle, #ffffff 0 2.6px, rgba(96, 118, 138, 0.5) 2.6px 3.6px, transparent 4.4px),
+    radial-gradient(circle, #ffffff 0 1.2px, rgba(96, 118, 138, 0.45) 1.2px 1.9px, transparent 2.4px);
+  background-size: 110px 110px, 170px 170px, 70px 70px;
+  background-position: 0 0, 60px 80px, 30px 20px;
+  animation: snowFall 11s linear infinite;
+  opacity: 0.95;
+}
+.hero__snow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle, #ffffff 0 3.2px, rgba(96, 118, 138, 0.5) 3.2px 4.4px, transparent 5.2px),
+    radial-gradient(circle, #ffffff 0 2px, rgba(96, 118, 138, 0.5) 2px 3px, transparent 3.8px);
+  background-size: 260px 260px, 150px 150px;
+  background-position: 20px 40px, 90px 10px;
+  animation: snowFall2 7s linear infinite;
+  opacity: 0.9;
 }
 @keyframes snowFall {
-  to { background-position: 0 360px, 40px 420px; }
+  to { background-position: 24px 440px, 84px 500px, 54px 420px; }
+}
+@keyframes snowFall2 {
+  to { background-position: 80px 560px, 150px 480px; }
 }
 
 /* ----------------------------------------------------------------- intro */
@@ -311,9 +331,16 @@ a:hover { color: var(--ink); }
   gap: 6px 18px;
   padding: 22px 0;
   border-bottom: 1px solid var(--line);
-  transition: background-color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
-.entry:hover { background-color: var(--paper); }
+/* Real hover lift: card rises and casts a shadow. Without JS the
+   translateY here does the lift; with JS the --rise variable below
+   does it instead, so the two never fight. */
+.entry:hover {
+  background-color: var(--paper);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(20, 24, 29, 0.14), 0 3px 8px rgba(20, 24, 29, 0.08);
+}
 .entry.is-done { opacity: 0.62; }
 .entry__date { padding-top: 4px; text-align: left; }
 .entry__day {
@@ -498,10 +525,13 @@ html.motion .reveal {
   --rise: 16px;
   opacity: 0;
   transform: translateY(var(--rise));
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  transition: opacity 0.65s ease, transform 0.65s ease, box-shadow 0.25s ease;
 }
 html.motion .reveal.is-in { opacity: 1; --rise: 0px; }
-html.motion .entry.reveal.is-in:hover { --rise: -2px; }
+html.motion .entry.reveal.is-in:hover {
+  --rise: -6px;
+  box-shadow: 0 14px 30px rgba(20, 24, 29, 0.14), 0 3px 8px rgba(20, 24, 29, 0.08);
+}
 
 /* Slow, quiet float for the logo mark. */
 html.motion .brand__mark { animation: markFloat 7s ease-in-out infinite; }
@@ -517,7 +547,11 @@ html.motion .brand__mark { animation: markFloat 7s ease-in-out infinite; }
 @media (min-width: 1024px) {
   .page { max-width: 1180px; padding: 0 40px; }
   .brand__word { font-size: 54px; }
-  .hero img { aspect-ratio: auto; height: 520px; object-position: 50% 60%; }
+  /* Hero framing: the man stands at ~60–85% of the source image's
+     height, feet at ~85%. A 460px banner at object-position 82%
+     shows roughly source y 450–985 at desktop widths, so his feet
+     sit inside the banner with snow below them. */
+  .hero img { aspect-ratio: auto; height: 460px; object-position: 50% 82%; }
   .entries {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -548,7 +582,7 @@ html.motion .brand__mark { animation: markFloat 7s ease-in-out infinite; }
 /* ------------------------------------------------------- reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .page { animation: none; }
-  .hero__snow, .brand__mark { animation: none !important; }
+  .hero__snow, .hero__snow::after, .brand__mark { animation: none !important; }
   html.motion .reveal { opacity: 1; transform: none; transition: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

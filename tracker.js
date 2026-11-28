@@ -1038,9 +1038,12 @@ function initMotion() {
   );
   observeReveals();
 
-  /* Slow hero parallax on scroll: the image drifts a few pixels against
-     the page, scaled up slightly so the edges never show. rAF-throttled,
-     passive listener, and skipped entirely while the hero is off-screen. */
+  /* Hero parallax on scroll: the image drifts against the page at a
+     clearly different rate to the scroll (0.12, clamped to ±18px),
+     scaled up slightly so the edges never show. rAF-throttled,
+     passive listener, and skipped entirely while the hero is off-screen.
+     At 250px of scroll the image transform changes by ~30px, so the
+     parallax is measurable, not 1:1 with the scroll. */
   const hero = document.querySelector(".hero");
   const heroImg = hero ? hero.querySelector("img") : null;
   if (hero && heroImg) {
@@ -1049,9 +1052,9 @@ function initMotion() {
       ticking = false;
       const rect = hero.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.05;
-      const clamped = Math.max(-14, Math.min(14, offset));
-      heroImg.style.transform = `scale(1.08) translateY(${clamped}px)`;
+      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.12;
+      const clamped = Math.max(-18, Math.min(18, offset));
+      heroImg.style.transform = `scale(1.1) translateY(${clamped}px)`;
     };
     const onScroll = () => {
       if (!ticking) {
