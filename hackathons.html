@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Hackathon tracker — deadlines, countdowns, status and notes for every builder opportunity from November 2026 to January 2027."
+    />
+    <meta name="theme-color" content="#08090d" />
+    <title>Hackathon Tracker — Nov 2026 → Jan 2027</title>
+    <link rel="stylesheet" href="tracker.css" />
+    <script src="tracker.js" defer></script>
+  </head>
+  <body>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <div class="masthead__inner">
+        <div class="masthead__id">
+          <span class="masthead__mark" aria-hidden="true">HT</span>
+          <div class="masthead__names">
+            <h1 class="masthead__title">Hackathon Tracker</h1>
+            <p class="masthead__sub">
+              Builder opportunities · Nov 2026 → Jan 2027 · <span id="totalCount">23</span> listed
+            </p>
+          </div>
+        </div>
+        <div class="masthead__actions">
+          <button class="btn" id="copyMarkdown" type="button">Copy markdown</button>
+          <button class="btn" id="exportJson" type="button">Export JSON</button>
+          <button class="btn" id="exportIcs" type="button">Calendar .ics</button>
+          <button class="btn btn--ghost" id="importJson" type="button">Import</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden />
+        </div>
+      </div>
+    </header>
+
+    <section class="pulse" aria-label="Overview">
+      <article class="pulse__card pulse__card--next">
+        <p class="pulse__label">Next deadline</p>
+        <p class="pulse__value pulse__value--name" id="nextTitle">—</p>
+        <p class="pulse__meta" id="nextMeta">—</p>
+        <a class="pulse__link" id="nextLink" href="#" target="_blank" rel="noopener noreferrer">Open listing ↗</a>
+      </article>
+      <article class="pulse__card">
+        <p class="pulse__label">Still open</p>
+        <p class="pulse__value" id="statOpen">0</p>
+        <p class="pulse__meta">deadline ahead and undecided</p>
+      </article>
+      <article class="pulse__card">
+        <p class="pulse__label">Next 7 days</p>
+        <p class="pulse__value" id="statWeek">0</p>
+        <p class="pulse__meta">closing inside a week</p>
+      </article>
+      <article class="pulse__card">
+        <p class="pulse__label">Overdue</p>
+        <p class="pulse__value" id="statOverdue">0</p>
+        <p class="pulse__meta">passed, still undecided</p>
+      </article>
+      <article class="pulse__card pulse__card--pipeline">
+        <p class="pulse__label">Pipeline</p>
+        <div class="pipeline" id="pipeline"></div>
+      </article>
+    </section>
+
+    <div class="toolbar" role="search">
+      <div class="toolbar__row">
+        <div class="search">
+          <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" />
+            <path d="m16 16 4 4" />
+          </svg>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search hackathons, hosts, tracks, notes…"
+            aria-label="Search hackathons"
+            autocomplete="off"
+          />
+          <kbd class="search__kbd">/</kbd>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Window</span>
+          <select id="windowFilter">
+            <option value="any">Any time</option>
+            <option value="7">Next 7 days</option>
+            <option value="14">Next 14 days</option>
+            <option value="30">Next 30 days</option>
+            <option value="overdue">Overdue</option>
+            <option value="passed">Past deadlines</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Sort</span>
+          <select id="sort">
+            <option value="deadline">Deadline — soonest</option>
+            <option value="starred">Shortlist first</option>
+            <option value="name">Name — A to Z</option>
+            <option value="status">Status</option>
+          </select>
+        </label>
+
+        <div class="chips chips--view" role="group" aria-label="View">
+          <button class="chip-btn is-active" type="button" data-view="list">List</button>
+          <button class="chip-btn" type="button" data-view="timeline">Timeline</button>
+        </div>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter by state">
+        <button class="chip-btn is-active" type="button" data-filter="all">All</button>
+        <button class="chip-btn" type="button" data-filter="starred">Shortlist</button>
+        <button class="chip-btn" type="button" data-filter="open">Open</button>
+        <button class="chip-btn" type="button" data-filter="building">Building</button>
+        <button class="chip-btn" type="button" data-filter="submitted">Submitted</button>
+        <button class="chip-btn" type="button" data-filter="done">Decided</button>
+        <button class="chip-btn" type="button" data-filter="closed">Reg. closed</button>
+      </div>
+    </div>
+
+    <main class="board" id="board"></main>
+
+    <p class="empty" id="empty" hidden>
+      Nothing matches those filters.
+      <button class="empty__reset" id="resetFilters" type="button">Reset filters</button>
+    </p>
+
+    <footer class="footer">
+      <p>
+        Deadlines follow the organizer pages as listed — confirm the real date before you commit.
+        Progress (status, notes, shortlist) is saved in this browser only.
+      </p>
+      <button class="btn btn--ghost btn--small" id="resetAll" type="button">Reset all progress</button>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

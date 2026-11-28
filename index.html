@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="CyOps motion study — one operator for skills, plugins, workspaces, schedules, and approvals."
+    />
+    <meta name="theme-color" content="#08090d" />
+    <title>CyOps — Give work real momentum</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg class="svg-defs" aria-hidden="true">
+      <symbol id="logo-mark" viewBox="0 0 48 48">
+        <rect width="48" height="48" rx="15" fill="url(#logo-gradient)" />
+        <path d="M12 16.5 18.5 11l5.5 4.5L29.5 11 36 16.5v15L24 38 12 31.5Z" fill="#fff" fill-opacity=".96" />
+        <circle cx="19" cy="24" r="4.4" fill="#171827" />
+        <circle cx="29" cy="24" r="4.4" fill="#171827" />
+        <path d="m18 23.6 1.3-2.1 1.2 2.1Zm10 0 1.2-2.1 1.3 2.1Z" fill="#63c8ff" />
+        <path d="m21.5 30 2.5-3 2.5 3" fill="none" stroke="#171827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        <defs>
+          <linearGradient id="logo-gradient" x1="8" y1="4" x2="42" y2="45" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#42a5ff" />
+            <stop offset="1" stop-color="#7551ee" />
+          </linearGradient>
+        </defs>
+      </symbol>
+    </svg>
+
+    <div class="app" id="app">
+      <header class="topbar">
+        <a class="brand" href="#hero" aria-label="CyOps home">
+          <svg class="brand__mark" aria-hidden="true"><use href="#logo-mark"></use></svg>
+          <span class="brand__name">CYOPS</span>
+          <span class="brand__edition">2.0</span>
+        </a>
+
+        <div class="topbar__center" aria-label="Motion presentation status">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="sceneStatus">Opening</span>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="mono" id="topTime">00:00 / 00:32</span>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="icon-button" id="playPause" type="button" aria-label="Pause presentation">
+            <svg class="icon icon--pause" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M8 6v12M16 6v12" />
+            </svg>
+            <svg class="icon icon--play" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 6 9 6-9 6Z" />
+            </svg>
+          </button>
+          <a class="topbar-link" href="hackathons.html">Tracker</a>
+          <button class="sound-button" id="soundToggle" type="button" aria-pressed="false">
+            <span class="sound-button__bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="sound-button__label">Sound off</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="stage" id="stage" aria-live="off">
+        <section class="scene scene--intro is-active" data-scene="intro" aria-label="Too many tools">
+          <div class="intro-grid" aria-hidden="true"></div>
+          <p class="eyebrow reveal reveal--slow">THE OPERATIONS LAYER</p>
+          <h1 class="intro-headline">
+            <span class="reveal">Your work</span>
+            <span class="reveal reveal--delay">is on repeat.</span>
+          </h1>
+
+          <div class="tool-constellation" aria-hidden="true">
+            <span class="floating-tool floating-tool--1" style="--x: 13%; --y: 18%; --delay: .15s"><b>GH</b></span>
+            <span class="floating-tool floating-tool--2" style="--x: 28%; --y: 74%; --delay: .28s"><b>▲</b></span>
+            <span class="floating-tool floating-tool--3" style="--x: 50%; --y: 12%; --delay: .38s"><b>⌘</b></span>
+            <span class="floating-tool floating-tool--4" style="--x: 72%; --y: 20%; --delay: .48s"><b>N</b></span>
+            <span class="floating-tool floating-tool--5" style="--x: 86%; --y: 70%; --delay: .58s"><b>_</b></span>
+            <span class="floating-tool floating-tool--6" style="--x: 64%; --y: 82%; --delay: .68s"><b>◫</b></span>
+            <span class="floating-tool floating-tool--7" style="--x: 8%; --y: 63%; --delay: .78s"><b>◎</b></span>
+            <span class="floating-tool floating-tool--8" style="--x: 89%; --y: 35%; --delay: .88s"><b>⌁</b></span>
+          </div>
+
+          <div class="scene-note reveal reveal--later">One operator. Every moving part.</div>
+        </section>
+
+        <section class="scene scene--handoff" data-scene="handoff" aria-label="Hand work to CyOps" aria-hidden="true">
+          <div class="paper-noise" aria-hidden="true"></div>
+          <p class="handoff-label">Hand it to</p>
+          <div class="handoff-pill">
+            <span class="handoff-pill__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><use href="#logo-mark"></use></svg>
+            </span>
+            <span>CyOps</span>
+          </div>
+          <svg class="mouse-cursor" viewBox="0 0 24 30" aria-hidden="true">
+            <path d="M2 2.4v22.1l6.3-5.7 4.2 9.1 4.3-2-4.1-8.7h8.6Z" fill="#08090d" stroke="#f4f3ee" stroke-width="1.3" />
+          </svg>
+          <p class="handoff-sub">Ask once. Let the work move.</p>
+        </section>
+
+        <section class="scene scene--operator" data-scene="operator" aria-label="Meet the CyOps operator" aria-hidden="true">
+          <div class="dot-field" aria-hidden="true"></div>
+          <div class="operator-wrap operator-wrap--center">
+            <div class="operator operator--hero" aria-hidden="true">
+              <span class="operator__eye operator__eye--left"></span>
+              <span class="operator__eye operator__eye--right"></span>
+              <span class="operator__mouth"></span>
+            </div>
+            <div class="speech-bubble"><span>Hey.</span> Let’s move.</div>
+          </div>
+          <p class="operator-caption">Meet your CyOps operator.</p>
+        </section>
+
+        <section class="scene scene--skills" data-scene="skills" aria-label="CyOps skills" aria-hidden="true">
+          <div class="paper-noise" aria-hidden="true"></div>
+          <h2 class="scene-title scene-title--light reveal">A <em>skill</em> for every job.</h2>
+          <div class="skill-line" aria-hidden="true"></div>
+          <div class="skills-row">
+            <article class="skill-unit" style="--delay: .1s">
+              <div class="mascot mascot--cloud" aria-hidden="true"><span></span><span></span></div>
+              <h3>Research</h3>
+              <div class="skill-connector"></div>
+              <div class="skill-chip"><b>⌕</b> Sources</div>
+            </article>
+            <article class="skill-unit" style="--delay: .2s">
+              <div class="mascot mascot--flame" aria-hidden="true"><span></span><span></span></div>
+              <h3>Growth</h3>
+              <div class="skill-connector"></div>
+              <div class="skill-chip"><b>↗</b> Campaigns</div>
+            </article>
+            <article class="skill-unit" style="--delay: .3s">
+              <div class="mascot mascot--round" aria-hidden="true"><span></span><span></span></div>
+              <h3>Build</h3>
+              <div class="skill-connector"></div>
+              <div class="skill-chip"><b>&gt;_</b> Ship code</div>
+            </article>
+            <article class="skill-unit" style="--delay: .4s">
+              <div class="mascot mascot--flower" aria-hidden="true"><span></span><span></span></div>
+              <h3>Support</h3>
+              <div class="skill-connector"></div>
+              <div class="skill-chip"><b>◎</b> Resolve</div>
+            </article>
+            <article class="skill-unit" style="--delay: .5s">
+              <div class="mascot mascot--heart" aria-hidden="true"><span></span><span></span></div>
+              <h3>Launch</h3>
+              <div class="skill-connector"></div>
+              <div class="skill-chip"><b>✦</b> Release</div>
+            </article>
+          </div>
+          <p class="scene-footnote reveal reveal--later">Reusable playbooks, ready when you need them.</p>
+        </section>
+
+        <section class="scene scene--work" data-scene="work" aria-label="CyOps gets work done" aria-hidden="true">
+          <div class="dot-field dot-field--subtle" aria-hidden="true"></div>
+          <h2 class="scene-title reveal">Each one gets to work.</h2>
+          <div class="work-layout">
+            <div class="operator-wrap">
+              <div class="operator operator--work" aria-hidden="true">
+                <span class="operator__eye operator__eye--left"></span>
+                <span class="operator__eye operator__eye--right"></span>
+                <span class="operator__mouth"></span>
+              </div>
+              <span class="operator-label">Release agent</span>
+            </div>
+
+            <div class="task-card reveal reveal--delay">
+              <div class="task-card__head">
+                <div>
+                  <span class="task-card__title">Release agent</span>
+                  <span class="task-card__status"><i></i> Working for 12s</span>
+                </div>
+                <span class="task-card__percent" data-task-percent>34%</span>
+              </div>
+              <div class="progress-track"><span></span></div>
+              <div class="task-list">
+                <div class="task-row is-done"><b>✓</b><span>Read the project notes</span></div>
+                <div class="task-row is-done"><b>✓</b><span>Run the test suite</span></div>
+                <div class="task-row is-active"><b>◌</b><span>Prepare the release</span><i class="task-spark"></i></div>
+                <div class="task-row"><b>○</b><span>Post the summary</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="scene-footnote scene-footnote--dark reveal reveal--later">Agents work in parallel. You keep the outcome.</p>
+        </section>
+
+        <section class="scene scene--schedule" data-scene="schedule" aria-label="Scheduled work" aria-hidden="true">
+          <div class="paper-noise" aria-hidden="true"></div>
+          <h2 class="scene-title scene-title--light reveal">Runs on a schedule.</h2>
+          <div class="schedule-line" aria-hidden="true"></div>
+          <div class="flap-board reveal reveal--delay" aria-label="Scheduled task time">
+            <div class="flap-group flap-group--day" data-flap-group="day">
+              <span class="flap">M</span><span class="flap">O</span><span class="flap">N</span>
+            </div>
+            <div class="flap-group flap-group--time" data-flap-group="time">
+              <span class="flap">0</span><span class="flap">8</span><span class="flap">:</span><span class="flap">0</span><span class="flap">0</span>
+            </div>
+            <div class="flap-operator" aria-hidden="true">
+              <span class="operator__eye operator__eye--left"></span>
+              <span class="operator__eye operator__eye--right"></span>
+            </div>
+            <div class="flap-counter"><b data-task-count>0</b><span>tasks done this week</span></div>
+          </div>
+          <p class="scene-footnote reveal reveal--later">Start once. Keep momentum.</p>
+        </section>
+
+        <section class="scene scene--integrations" data-scene="integrations" aria-label="CyOps integrations" aria-hidden="true">
+          <div class="dot-field dot-field--subtle" aria-hidden="true"></div>
+          <div class="integration-layout">
+            <div class="orbit-system" aria-hidden="true">
+              <div class="orbit-ring orbit-ring--outer"></div>
+              <div class="orbit-ring orbit-ring--inner"></div>
+              <div class="operator operator--orbit">
+                <span class="operator__eye operator__eye--left"></span>
+                <span class="operator__eye operator__eye--right"></span>
+              </div>
+              <span class="orbit-tool orbit-tool--1" style="--angle: -90deg"><b>GH</b></span>
+              <span class="orbit-tool orbit-tool--2" style="--angle: -40deg"><b>▲</b></span>
+              <span class="orbit-tool orbit-tool--3" style="--angle: 8deg"><b>_</b></span>
+              <span class="orbit-tool orbit-tool--4" style="--angle: 58deg"><b>◫</b></span>
+              <span class="orbit-tool orbit-tool--5" style="--angle: 110deg"><b>⌁</b></span>
+              <span class="orbit-tool orbit-tool--6" style="--angle: 160deg"><b>◎</b></span>
+              <span class="orbit-tool orbit-tool--7" style="--angle: 205deg"><b>⌘</b></span>
+              <span class="orbit-tool orbit-tool--8" style="--angle: 250deg"><b>N</b></span>
+            </div>
+            <div class="integration-copy reveal reveal--delay">
+              <h2 class="scene-title">Plugs into your stack.</h2>
+              <p>GitHub · Vercel · Files · Shell · Git</p>
+              <span class="integration-status"><i></i> 6 connected</span>
+            </div>
+          </div>
+          <p class="scene-footnote scene-footnote--dark reveal reveal--later">Your tools stay in the loop.</p>
+        </section>
+
+        <section class="scene scene--workspace" data-scene="workspace" aria-label="CyOps workspace" aria-hidden="true">
+          <div class="paper-noise" aria-hidden="true"></div>
+          <h2 class="scene-title scene-title--light reveal">It has its own workspace.</h2>
+          <div class="laptop-scene reveal reveal--delay">
+            <div class="laptop">
+              <div class="laptop__lid">
+                <div class="workspace-ui">
+                  <aside class="workspace-ui__rail">
+                    <svg viewBox="0 0 48 48" aria-hidden="true"><use href="#logo-mark"></use></svg>
+                    <span class="rail-dot rail-dot--active"></span>
+                    <span class="rail-dot"></span>
+                    <span class="rail-dot"></span>
+                    <span class="rail-dot"></span>
+                  </aside>
+                  <div class="workspace-ui__main">
+                    <div class="workspace-ui__topline">
+                      <span><i></i> release-room</span>
+                      <b>Run</b>
+                    </div>
+                    <div class="workspace-ui__grid">
+                      <div class="workspace-card">
+                        <span class="workspace-card__tag">PLAN</span>
+                        <strong>Release checklist</strong>
+                        <div class="skeleton skeleton--long"></div>
+                        <div class="skeleton"></div>
+                        <div class="skeleton skeleton--short"></div>
+                      </div>
+                      <div class="workspace-card workspace-card--terminal">
+                        <span class="workspace-card__tag">TERMINAL</span>
+                        <code><i>›</i> cyops run --release</code>
+                        <code class="code-muted">checking workspace...</code>
+                        <code class="code-blue">✓ ready to ship</code>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop__base"></div>
+            </div>
+          </div>
+          <p class="scene-footnote reveal reveal--later">Preview it. Run it. Review it.</p>
+        </section>
+
+        <section class="scene scene--approval" data-scene="approval" aria-label="CyOps approvals" aria-hidden="true">
+          <div class="dot-field dot-field--subtle" aria-hidden="true"></div>
+          <div class="approval-layout">
+            <div class="approval-copy">
+              <h2 class="scene-title reveal">Nothing runs till you say so.</h2>
+              <div class="chat-card reveal reveal--delay">
+                <div class="chat-card__head"><b>Release agent</b><span>To Sam</span></div>
+                <p class="chat-card__message">Release notes are ready. Send them to Sam?</p>
+                <div class="chat-card__actions">
+                  <span class="chat-card__button">Approve &amp; send</span>
+                  <span class="approval-stamp">APPROVED</span>
+                </div>
+              </div>
+            </div>
+            <div class="operator-wrap operator-wrap--approval">
+              <div class="operator operator--approval" aria-hidden="true">
+                <span class="operator__eye operator__eye--left"></span>
+                <span class="operator__eye operator__eye--right"></span>
+                <span class="operator__mouth"></span>
+              </div>
+              <span class="approval-cursor" aria-hidden="true"></span>
+            </div>
+          </div>
+          <p class="scene-footnote scene-footnote--dark reveal reveal--later">You approve the action. CyOps handles the work.</p>
+        </section>
+
+        <section class="scene scene--hero" data-scene="hero" aria-label="CyOps introduction" aria-hidden="true">
+          <div class="paper-noise" aria-hidden="true"></div>
+          <div class="hero-orbit" aria-hidden="true">
+            <span style="--angle: -90deg"><b>GH</b></span>
+            <span style="--angle: -30deg"><b>▲</b></span>
+            <span style="--angle: 30deg"><b>_</b></span>
+            <span style="--angle: 90deg"><b>◫</b></span>
+            <span style="--angle: 150deg"><b>◎</b></span>
+            <span style="--angle: 210deg"><b>⌁</b></span>
+          </div>
+          <div class="hero-lockup">
+            <div class="hero-mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48"><use href="#logo-mark"></use></svg>
+            </div>
+            <h2>CyOps</h2>
+            <p>Give work real momentum.</p>
+            <button class="hero-replay" id="replayButton" type="button">
+              <span>Run it again</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M14 7l5 5-5 5" /></svg>
+            </button>
+          </div>
+          <p class="hero-meta">ONE OPERATOR · REAL WORK · YOUR CONTROL</p>
+        </section>
+      </main>
+
+      <footer class="timeline" aria-label="Presentation timeline">
+        <div class="timeline__progress" aria-hidden="true"><span id="progressBar"></span></div>
+        <div class="timeline__items" id="timelineItems">
+          <button class="timeline__item is-active" type="button" data-seek="0" aria-label="Go to opening"><span>00</span><b>Open</b></button>
+          <button class="timeline__item" type="button" data-seek="2.8" aria-label="Go to handoff"><span>01</span><b>Ask</b></button>
+          <button class="timeline__item" type="button" data-seek="5.2" aria-label="Go to operator"><span>02</span><b>Meet</b></button>
+          <button class="timeline__item" type="button" data-seek="8.1" aria-label="Go to skills"><span>03</span><b>Skills</b></button>
+          <button class="timeline__item" type="button" data-seek="11.4" aria-label="Go to work"><span>04</span><b>Work</b></button>
+          <button class="timeline__item" type="button" data-seek="15.6" aria-label="Go to schedule"><span>05</span><b>Schedule</b></button>
+          <button class="timeline__item" type="button" data-seek="19.4" aria-label="Go to integrations"><span>06</span><b>Plugins</b></button>
+          <button class="timeline__item" type="button" data-seek="23.4" aria-label="Go to workspace"><span>07</span><b>Workspace</b></button>
+          <button class="timeline__item" type="button" data-seek="26.4" aria-label="Go to approvals"><span>08</span><b>Approve</b></button>
+          <button class="timeline__item" type="button" data-seek="29.4" aria-label="Go to CyOps"><span>09</span><b>CyOps</b></button>
+        </div>
+        <div class="timeline__time mono"><span id="currentTime">00:00</span><span>/ 00:32</span></div>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

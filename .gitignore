@@ -1,0 +1,5 @@
+public/
+tmp/
+.agents/
+.DS_Store
+node_modules/
