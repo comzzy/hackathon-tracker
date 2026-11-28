@@ -985,10 +985,15 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ------------------------------------------------- motion layer */
-/* Hero parallax + scroll-reveal. Motion only: no layout, copy, data or
-   storage changes. Reveal styles live under html.motion in tracker.css,
-   so without JS — or with reduced motion — everything is simply visible.
-   The localStorage key is untouched (cyops.hackathon-tracker.v1). */
+/* Hero parallax + scroll-reveal + real canvas snow + a walking man.
+   Motion only: no layout, copy, data or storage changes. Reveal styles
+   live under html.motion in tracker.css, so without JS — or with reduced
+   motion — everything is simply visible. The localStorage key is
+   untouched (cyops.hackathon-tracker.v1).
+   The hero photo itself cannot grow legs, so the walk is the shot:
+   the figure drifts slowly forward across the frame (walkDrift),
+   bobs at stride cadence (walkBob), and kicks up a puff of snow at
+   each step — while real canvas snow falls over the whole scene. */
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
@@ -1022,12 +1027,117 @@ function observeReveals() {
   });
 }
 
+/* Real snow: a canvas over the hero with many flakes of varied size,
+   speed, opacity and sideways drift. Near flakes are large, fast and
+   bright; far flakes are small, slow and faint; every flake flutters
+   side to side as it falls and drifts with the wind, then wraps to the
+   top. Paused while the hero is off-screen or the tab is hidden, and
+   never started at all with reduced motion. */
+function initSnow() {
+  if (prefersReducedMotion) return;
+  const canvas = document.getElementById("heroSnow");
+  const hero = document.querySelector(".hero");
+  if (!canvas || !hero || !canvas.getContext) return;
+  const ctx = canvas.getContext("2d");
+  let flakes = [];
+  let heroVisible = true;
+  let raf = 0;
+  let running = false;
+
+  function seed() {
+    const w = canvas.width;
+    const h = canvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const count = Math.round(Math.min(160, Math.max(60, w / dpr / 9)));
+    flakes = Array.from({ length: count }, () => {
+      const depth = Math.random(); // 0 = far, 1 = near
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: (0.8 + depth * 3.4) * dpr,
+        speed: (0.35 + depth * 1.25) * dpr,
+        sway: (0.3 + Math.random() * 0.9) * dpr,
+        phase: Math.random() * Math.PI * 2,
+        swaySpeed: 0.008 + Math.random() * 0.02,
+        opacity: 0.45 + depth * 0.5,
+        wind: (-0.25 + Math.random() * 0.5) * dpr,
+      };
+    });
+  }
+
+  function sizeCanvas() {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    canvas.width = Math.max(1, Math.round(rect.width * dpr));
+    canvas.height = Math.max(1, Math.round(rect.height * dpr));
+    seed();
+  }
+
+  function draw() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+    flakes.forEach((f) => {
+      f.y += f.speed;
+      f.phase += f.swaySpeed;
+      f.x += f.wind + Math.sin(f.phase) * f.sway;
+      if (f.y > h + f.r * 2) {
+        f.y = -f.r * 2;
+        f.x = Math.random() * w;
+      }
+      if (f.x > w + f.r * 2) f.x = -f.r * 2;
+      if (f.x < -f.r * 2) f.x = w + f.r * 2;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r * 1.7, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(96, 118, 138, ${0.18 * f.opacity})`;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 255, 255, ${f.opacity})`;
+      ctx.fill();
+    });
+  }
+
+  function loop() {
+    if (!document.hidden && heroVisible) draw();
+    raf = requestAnimationFrame(loop);
+  }
+
+  function start() {
+    if (running) return;
+    running = true;
+    raf = requestAnimationFrame(loop);
+  }
+
+  function stop() {
+    running = false;
+    cancelAnimationFrame(raf);
+  }
+
+  sizeCanvas();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        heroVisible = entries[0].isIntersecting;
+      },
+      { threshold: 0 },
+    ).observe(hero);
+  }
+  window.addEventListener("resize", sizeCanvas);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stop();
+    else start();
+  });
+  start();
+}
+
 function initMotion() {
   if (prefersReducedMotion) {
     document.querySelectorAll(".reveal").forEach((node) => node.classList.add("is-in"));
     return;
   }
   document.documentElement.classList.add("motion");
+  initSnow();
 
   /* Static sections reveal too, not just the rendered board. */
   [".brand", ".hero", ".intro", ".next", ".summary", ".standing", ".finder", ".footer"].forEach(
@@ -1038,23 +1148,25 @@ function initMotion() {
   );
   observeReveals();
 
-  /* Hero parallax on scroll: the image drifts against the page at a
-     clearly different rate to the scroll (0.12, clamped to ±18px),
-     scaled up slightly so the edges never show. rAF-throttled,
-     passive listener, and skipped entirely while the hero is off-screen.
-     At 250px of scroll the image transform changes by ~30px, so the
-     parallax is measurable, not 1:1 with the scroll. */
+  /* Hero parallax on scroll: the frame drifts against the page at a
+     clearly different rate to the scroll (0.12, clamped to ±14px),
+     scaled up slightly so the edges never show. It lives on
+     .hero__frame so it never fights the walking bob and drift on the
+     image itself. The clamp is ±14px (was ±18px) because the walk bob
+     adds ±3px on top — together they stay inside the margin that kept
+     his feet in frame. rAF-throttled, passive listener, and skipped
+     entirely while the hero is off-screen. */
   const hero = document.querySelector(".hero");
-  const heroImg = hero ? hero.querySelector("img") : null;
-  if (hero && heroImg) {
+  const heroFrame = hero ? hero.querySelector(".hero__frame") : null;
+  if (hero && heroFrame) {
     let ticking = false;
     const parallax = () => {
       ticking = false;
       const rect = hero.getBoundingClientRect();
       if (rect.bottom < 0 || rect.top > window.innerHeight) return;
       const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.12;
-      const clamped = Math.max(-18, Math.min(18, offset));
-      heroImg.style.transform = `scale(1.1) translateY(${clamped}px)`;
+      const clamped = Math.max(-14, Math.min(14, offset));
+      heroFrame.style.transform = `scale(1.1) translateY(${clamped}px)`;
     };
     const onScroll = () => {
       if (!ticking) {

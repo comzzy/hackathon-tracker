@@ -28,14 +28,20 @@
       </header>
 
       <figure class="hero">
-        <img
-          src="assets/hero.svg"
-          alt="A man in a long beige coat walking away across a vast snowy landscape"
-          width="1280"
-          height="1081"
-          fetchpriority="high"
-        />
-        <div class="hero__snow" aria-hidden="true"></div>
+        <div class="hero__frame">
+          <div class="hero__walker">
+            <img
+              src="assets/hero.svg"
+              alt="A man in a long beige coat walking away across a vast snowy landscape"
+              width="1280"
+              height="1081"
+              fetchpriority="high"
+            />
+            <span class="hero__step hero__step--left" aria-hidden="true"></span>
+            <span class="hero__step hero__step--right" aria-hidden="true"></span>
+          </div>
+        </div>
+        <canvas class="hero__snow" id="heroSnow" aria-hidden="true"></canvas>
       </figure>
 
       <p class="intro">
