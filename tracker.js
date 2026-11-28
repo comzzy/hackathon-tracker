@@ -985,15 +985,16 @@ document.addEventListener("keydown", (event) => {
 });
 
 /* ------------------------------------------------- motion layer */
-/* Hero parallax + scroll-reveal + real canvas snow + a walking man.
+/* Scroll-reveal + real canvas snow + a man walking towards the viewer.
    Motion only: no layout, copy, data or storage changes. Reveal styles
    live under html.motion in tracker.css, so without JS — or with reduced
    motion — everything is simply visible. The localStorage key is
    untouched (cyops.hackathon-tracker.v1).
-   The hero photo itself cannot grow legs, so the walk is the shot:
-   the figure drifts slowly forward across the frame (walkDrift),
-   bobs at stride cadence (walkBob), and kicks up a puff of snow at
-   each step — while real canvas snow falls over the whole scene. */
+   The landscape photo is deliberately still — no drift, no parallax.
+   The MAN walks: a front-facing figure in the hero whose legs step,
+   arms swing, body bobs and coat sways (CSS, in tracker.css), growing
+   slowly larger as he comes towards the front, while real canvas snow
+   falls over the whole scene. */
 
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let revealObserver = null;
@@ -1147,37 +1148,8 @@ function initMotion() {
     },
   );
   observeReveals();
-
-  /* Hero parallax on scroll: the frame drifts against the page at a
-     clearly different rate to the scroll (0.12, clamped to ±14px),
-     scaled up slightly so the edges never show. It lives on
-     .hero__frame so it never fights the walking bob and drift on the
-     image itself. The clamp is ±14px (was ±18px) because the walk bob
-     adds ±3px on top — together they stay inside the margin that kept
-     his feet in frame. rAF-throttled, passive listener, and skipped
-     entirely while the hero is off-screen. */
-  const hero = document.querySelector(".hero");
-  const heroFrame = hero ? hero.querySelector(".hero__frame") : null;
-  if (hero && heroFrame) {
-    let ticking = false;
-    const parallax = () => {
-      ticking = false;
-      const rect = hero.getBoundingClientRect();
-      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
-      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * -0.12;
-      const clamped = Math.max(-14, Math.min(14, offset));
-      heroFrame.style.transform = `scale(1.1) translateY(${clamped}px)`;
-    };
-    const onScroll = () => {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(parallax);
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    parallax();
-  }
+  /* No parallax, no photo drift: the landscape stays still so the
+     walking man — not the photo — is the thing that moves. */
 }
 
 /* --------------------------------------------------------------------- boot */
