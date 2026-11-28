@@ -34,6 +34,24 @@ experience, so there is no build step and no dependencies.
 Open it at `http://127.0.0.1:4173/hackathons.html`, or click **Tracker** in the
 top bar of the motion experience.
 
+## Deploy
+
+The tracker is live and the repo is wired to Vercel, so every push to `main`
+redeploys it.
+
+- **Live tracker** — https://hackathon-tracker-zeta.vercel.app/hackathons
+- **Motion experience** — https://hackathon-tracker-zeta.vercel.app/
+- **Source** — https://github.com/comzzy/hackathon-tracker
+- **Vercel project** — `hackathon-tracker` (kane team), linked to the repo with
+  the production branch `main`
+
+`vercel.json` sets the build to `node build.mjs` with the output directory
+`public`, so Vercel builds the same static bundle that `npm run build`
+produces locally. `build.mjs` copies the six site files into `public/`.
+
+Note: the team-scoped alias `hackathon-tracker-kane-08c1.vercel.app` sits behind
+the team's Vercel Authentication, so the personal alias above is the one to share.
+
 ## What it does
 
 - **23 opportunities** with a live countdown to each deadline, grouped by month
