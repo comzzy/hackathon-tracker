@@ -17,6 +17,10 @@ const FILES = [
   ["tracker.js", "tracker.js"],
   ["assets/hero.svg", "assets/hero.svg"],
   ["assets/logo.svg", "assets/logo.svg"],
+  ["assets/hero-walk-1.txt", "assets/hero-walk-1.txt"],
+  ["assets/hero-walk-2.txt", "assets/hero-walk-2.txt"],
+  ["assets/hero-walk-3.txt", "assets/hero-walk-3.txt"],
+  ["assets/hero-walk-4.txt", "assets/hero-walk-4.txt"],
 ];
 
 rmSync(out, { recursive: true, force: true });
