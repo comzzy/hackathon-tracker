@@ -245,6 +245,16 @@ const HACKATHONS = [
     tags: ["Nervos", "Fiber", "Payments"],
     note: "Registered Dec 1 · build 4–18 Dec · submissions close Dec 18, 23:59 UTC (Dec 19, 00:59 WAT) · submit via CKBoost.",
   },
+  {
+    id: 25,
+    name: "Long Tail — CoinGecko API Hackathon on Solana",
+    host: "CoinGecko API / Superteam",
+    date: "2026-12-15",
+    prize: "$100,000+ ($25,000 USDC + API plans)",
+    url: "https://superteam.fun/earn/hackathon/long-tail",
+    tags: ["Solana", "CoinGecko", "API"],
+    note: "Build window 1–15 Dec · results Dec 22 · 4 tracks, 20 winners (5 per track) · free Analyst plan for registered builders.",
+  },
 ];
 
 const STATUSES = [
