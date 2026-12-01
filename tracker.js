@@ -285,6 +285,16 @@ const HACKATHONS = [
     tags: ["Twilio", "Voice AI", "Agents"],
     note: "Ends Jan 25, 2027, 8:00pm ET (Jan 26, 02:00 WAT) · winners Feb 19 · 2 tracks, 1st $7,500 each.",
   },
+  {
+    id: 29,
+    name: "Cardano DevX Hackathon — Build DeFi on Cardano",
+    host: "alwaystrue / Input Output",
+    date: "2026-12-13",
+    prize: "$20,000 in prizes",
+    url: "https://alwaystrue.io/hackathon",
+    tags: ["Cardano", "DeFi", "Aiken"],
+    note: "Submission deadline Dec 13, 18:00 UTC (19:00 WAT) · build 10–14 Dec · must use cardano-init + ContractsLibrary · interview required.",
+  },
 ];
 
 const STATUSES = [
