@@ -1,0 +1,266 @@
+{
+  "generatedAt": "2026-12-01T06:21:12.676Z",
+  "dryRun": true,
+  "summary": {
+    "total": 23,
+    "confirmed": 16,
+    "changed": 0,
+    "flagged": 1,
+    "unscraped": 6
+  },
+  "results": [
+    {
+      "id": 1,
+      "name": "MagicBlock — Solana Blitz V10",
+      "url": "https://luma.com/hedv5sgh",
+      "currentDate": "2026-11-27",
+      "scrapedDate": "2026-11-27",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-11-27T22:00:00.000+08:00"
+    },
+    {
+      "id": 2,
+      "name": "Heads Up — Even Realities Hackathon",
+      "url": "https://dorahacks.io/hackathon/even-realities/detail",
+      "currentDate": "2026-11-29",
+      "scrapedDate": "2026-11-29",
+      "parser": "json-ld-event-utc",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-11-29T19:59:00.000Z"
+    },
+    {
+      "id": 3,
+      "name": "Dev3pack Global Hackathon",
+      "url": "https://hack.dev3pack.xyz/",
+      "currentDate": "2026-11-29",
+      "scrapedDate": "2026-11-29",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-11-29"
+    },
+    {
+      "id": 4,
+      "name": "Tari November Build Contest",
+      "url": "https://community.tari.com/t/november-build-contest-thread-mvp/520",
+      "currentDate": "2026-11-30",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "no structured or labelled deadline found on the page — stays manual",
+      "evidence": ""
+    },
+    {
+      "id": 5,
+      "name": "QoreChain — Build Before Q-Day",
+      "url": "https://build.qorechain.io/",
+      "currentDate": "2026-12-02",
+      "scrapedDate": "2026-12-02",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "Submissions close on D Month YYYY: \"Submissions close on 2 December 2026\""
+    },
+    {
+      "id": 6,
+      "name": "Kiroween Hackathon",
+      "url": "https://kiroween.devpost.com/",
+      "currentDate": "2026-12-04",
+      "scrapedDate": "2026-12-04",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-04T17:00:00.000-05:00"
+    },
+    {
+      "id": 7,
+      "name": "Reactive Omni Buildathon",
+      "url": "https://dorahacks.io/hackathon/reactive-omni-buildathon/detail",
+      "currentDate": "2026-12-05",
+      "scrapedDate": "2026-12-05",
+      "parser": "json-ld-event-utc",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-05T20:00:00.000Z"
+    },
+    {
+      "id": 8,
+      "name": "MetaEarth — BEACON Hackathon",
+      "url": "https://www.mec.me/en-US/hackathon/beacon",
+      "currentDate": "2026-12-06",
+      "scrapedDate": "2026-12-06",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "submission deadline (Month D): \"submission deadline (December 6)\""
+    },
+    {
+      "id": 9,
+      "name": "Celo — Agents Open for Business",
+      "url": "https://www.loops.house/agents-open-for-business",
+      "currentDate": "2026-12-07",
+      "scrapedDate": "2026-12-07",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-07T09:00:00+00:00"
+    },
+    {
+      "id": 10,
+      "name": "Reddit — Game of the Day Hackathon",
+      "url": "https://redditgameofday2026.devpost.com/",
+      "currentDate": "2026-12-08",
+      "scrapedDate": "2026-12-08",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-08T21:00:00.000-05:00"
+    },
+    {
+      "id": 11,
+      "name": "Binance Wallet × BNB Chain — Agent ID Hackathon",
+      "url": "https://www.binance.com/en-KZ/support/announcement/detail/95f5dbe0ea674a48a739b59e046648bf",
+      "currentDate": "2026-12-09",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "HTTP 202 — site blocked the request, stays manual",
+      "evidence": ""
+    },
+    {
+      "id": 12,
+      "name": "Concordium — Trusted Agents Hackathon",
+      "url": "https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club",
+      "currentDate": "2026-12-09",
+      "scrapedDate": "2026-12-09",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "Deadline D Month, HH:MM UTC: \"Deadline 9 December, 23:59 UTC\""
+    },
+    {
+      "id": 13,
+      "name": "Aevum Builder Challenge #1",
+      "url": "https://qday.io/builder-challenge",
+      "currentDate": "2026-12-11",
+      "scrapedDate": "2026-12-11",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "Submissions close Mon D, HH:MM UTC: \"Submissions close Dec 11, 08:00 UTC\""
+    },
+    {
+      "id": 14,
+      "name": "Gensyn — Agent Arena: Evidence Mining",
+      "url": "https://dorahacks.io/hackathon/delphi-agent-competition2/detail",
+      "currentDate": "2026-12-11",
+      "scrapedDate": "2026-12-11",
+      "parser": "json-ld-event-utc",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-11T17:00:00.000Z"
+    },
+    {
+      "id": 15,
+      "name": "Base44 Accelerator",
+      "url": "https://base44.com/accelerator",
+      "currentDate": "2026-12-12",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "no structured or labelled deadline found on the page — stays manual",
+      "evidence": ""
+    },
+    {
+      "id": 16,
+      "name": "Base — Stocks Maxxing Season",
+      "url": "https://www.base.org/stocksmaxxing",
+      "currentDate": "2026-12-12",
+      "scrapedDate": "2026-12-12",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "complete the submission form by … on Month D, YYYY: \"complete the submission form by 11:59 PM UTC on December 12, 2026\""
+    },
+    {
+      "id": 17,
+      "name": "QNX Global Hackathon",
+      "url": "https://qnx.devpost.com/",
+      "currentDate": "2026-12-15",
+      "scrapedDate": "2026-12-15",
+      "parser": "json-ld-event",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-15T14:00:00.000-05:00"
+    },
+    {
+      "id": 18,
+      "name": "Gno.land — Gnome Tavern Hackathon",
+      "url": "https://dorahacks.io/hackathon/gnome-tavern/detail",
+      "currentDate": "2026-12-18",
+      "scrapedDate": "2026-12-18",
+      "parser": "json-ld-event-utc",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "JSON-LD Event endDate 2026-12-18T01:00:00.000Z"
+    },
+    {
+      "id": 19,
+      "name": "Cortensor Hackathon #5",
+      "url": "https://dorahacks.io/hackathon/2418/detail",
+      "currentDate": "2026-12-18",
+      "scrapedDate": "2026-12-19",
+      "parser": "json-ld-event-utc",
+      "status": "flagged",
+      "reason": "scraped 2026-12-19 (UTC) differs from tracker 2026-12-18 — likely a timezone difference, not auto-applied; check by hand",
+      "evidence": "JSON-LD Event endDate 2026-12-19T07:59:00.000Z"
+    },
+    {
+      "id": 20,
+      "name": "MetaEarth — HARBOR Global Hackathon",
+      "url": "https://www.mec.me/en-US/hackathon/harbor",
+      "currentDate": "2026-12-21",
+      "scrapedDate": "2026-12-21",
+      "parser": "labelled-text",
+      "status": "confirmed",
+      "reason": "scraped date matches the tracker",
+      "evidence": "YYYY.MM.DD HH:MM Submission Deadline: \"2026.12.21 15:59 Submission Deadline\""
+    },
+    {
+      "id": 21,
+      "name": "OMdot — OM Builders Hackathon",
+      "url": "https://omdot.fun/hackathon",
+      "currentDate": "2026-12-15",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "no structured or labelled deadline found on the page — stays manual",
+      "evidence": ""
+    },
+    {
+      "id": 22,
+      "name": "CLAY Hackathon III — Lofi × Sui",
+      "url": "https://hackathon.lofitheyeti.com/",
+      "currentDate": "2026-12-31",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "no structured or labelled deadline found on the page — stays manual",
+      "evidence": ""
+    },
+    {
+      "id": 23,
+      "name": "Dubai — Create AI Agents Championship",
+      "url": "https://www.dubaichambers.com/en/web/dubai-chamber-of-digital-economy/create-ai-agents",
+      "currentDate": "2027-01-31",
+      "scrapedDate": null,
+      "parser": null,
+      "status": "unscraped",
+      "reason": "no structured or labelled deadline found on the page — stays manual",
+      "evidence": ""
+    }
+  ]
+}

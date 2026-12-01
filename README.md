@@ -75,6 +75,41 @@ All data lives in the `HACKATHONS` array at the top of `tracker.js`. Add or
 correct an entry there and everything else — counts, countdowns, exports —
 recomputes automatically.
 
+## Keeping deadlines fresh
+
+Deadlines used to be checked by hand. `npm run scrape-deadlines` re-checks
+every listing page and updates `tracker.js` only when it finds a deadline
+it is confident about:
+
+```bash
+npm run scrape-deadlines            # fetch, compare, apply confident changes
+npm run scrape-deadlines -- --dry-run   # report only, change nothing
+```
+
+How it decides, in `scripts/scrape-deadlines.mjs` (Node, no new dependencies):
+
+- **JSON-LD structured data first** — an Event/Hackathon `endDate` on the
+  listing page. The date is taken exactly as written in the page's own
+  timezone (Dec 8 21:00 EST stays Dec 8 — it is never converted to UTC).
+- **Labelled deadline text next** — e.g. "Submissions close on 2 December
+  2026", "Deadline 9 December, 23:59 UTC", "complete the submission form
+  by … on December 12, 2026". The label has to be there; a bare date on
+  a page is never enough.
+- **It never guesses.** If no parser finds a labelled or structured
+  deadline, the entry stays manual and its date is left untouched.
+- **It never overwrites on a timezone wobble.** DoraHacks stores its
+  `endDate` in UTC, so a 1-day difference there is usually the
+  organiser's local date (Cortensor: the page says Dec 19 07:59 UTC,
+  which is Dec 18 23:59 in UTC-8 — the tracker's Dec 18). A DoraHacks
+  date that differs is flagged for a human to check, never auto-applied.
+
+Last run (1 Dec 2026): 16 of 23 deadlines confirmed against their listing
+pages, 0 changed, 1 flagged (Cortensor, see above), 6 still manual —
+Binance (bot protection), Tari (forum thread, no deadline on the page),
+Base44 (accelerator, no single deadline), OMdot, CLAY and Dubai (no
+deadline published on their pages). The full per-hackathon report is in
+`scripts/scrape-report.json`.
+
 ```js
 {
   id: 24,
@@ -99,5 +134,8 @@ recomputes automatically.
 - `assets/hero.svg` — hero image: man in a beige coat in the snow, no text (SVG wrapper embedding the photo)
 - `assets/logo.svg` — the tracker logo: walking figure, horizon, stars
 - `build.mjs` — copies the tracker files into `public/` for deployment
+- `scripts/scrape-deadlines.mjs` — re-checks every listing page and updates
+  `tracker.js` only on a confident deadline change (`npm run scrape-deadlines`);
+  per-hackathon results in `scripts/scrape-report.json`
 - `server.mjs` — local static server for `public/` (`npm run dev`)
 - `vercel.json` — Vercel build/output settings
