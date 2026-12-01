@@ -295,6 +295,16 @@ const HACKATHONS = [
     tags: ["Cardano", "DeFi", "Aiken"],
     note: "Submission deadline Dec 13, 18:00 UTC (19:00 WAT) · build 10–14 Dec · must use cardano-init + ContractsLibrary · interview required.",
   },
+  {
+    id: 30,
+    name: "Netlify Unwrapped",
+    host: "Netlify",
+    date: "2026-12-14",
+    prize: "$5,500 overall + weekly cash & credits",
+    url: "https://www.netlify.com/unwrapped/",
+    tags: ["Netlify", "Web Apps", "Holiday"],
+    note: "Two weeks, four themes · Week 1 (gifting or games) closes Dec 7, 11:59pm PT (Dec 8, 08:59 WAT) · Week 2 (work tools or year in review) closes Dec 14, 11:59pm PT (Dec 15, 08:59 WAT) · finale Dec 18 · 1st overall $3,000 · solo or teams of 2.",
+  },
 ];
 
 const STATUSES = [
