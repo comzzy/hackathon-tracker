@@ -255,6 +255,26 @@ const HACKATHONS = [
     tags: ["Solana", "CoinGecko", "API"],
     note: "Build window 1–15 Dec · results Dec 22 · 4 tracks, 20 winners (5 per track) · free Analyst plan for registered builders.",
   },
+  {
+    id: 26,
+    name: "OpenServ — SERV Hackathon 02: Expansion Round",
+    host: "OpenServ",
+    date: "2026-12-31",
+    approx: true,
+    url: "https://www.openserv.ai/hackathon-2-expansion-round",
+    tags: ["OpenServ", "AI Agents", "Graph Sharding"],
+    note: "Expansion round for Hackathon 02 builds only — run your 02 project through Graph Sharding and post on X · 10 winners · no deadline or prize amount published on the page.",
+  },
+  {
+    id: 27,
+    name: "Solana — Perps and Prediction Markets Hackathon",
+    host: "Solana Foundation",
+    date: "2026-12-08",
+    prize: "$50,000 + sponsor bounties",
+    url: "https://hackathons.solana.com/hackathons/perps-and-prediction-markets",
+    tags: ["Solana", "Perps", "Prediction Markets"],
+    note: "Submissions close Dec 8, 4:00pm ET (22:00 WAT) · judging through Dec 15 · 1st $9,900.",
+  },
 ];
 
 const STATUSES = [
