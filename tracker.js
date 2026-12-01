@@ -305,6 +305,26 @@ const HACKATHONS = [
     tags: ["Netlify", "Web Apps", "Holiday"],
     note: "Two weeks, four themes · Week 1 (gifting or games) closes Dec 7, 11:59pm PT (Dec 8, 08:59 WAT) · Week 2 (work tools or year in review) closes Dec 14, 11:59pm PT (Dec 15, 08:59 WAT) · finale Dec 18 · 1st overall $3,000 · solo or teams of 2.",
   },
+  {
+    id: 31,
+    name: "Codegeist 2026 — Atlassian Hackathon",
+    host: "Atlassian",
+    date: "2026-12-22",
+    prize: "$120,000+ in prizes",
+    url: "https://codegeist2026.devpost.com/",
+    tags: ["Atlassian", "Forge", "AI Apps"],
+    note: "Deadline Dec 23, 01:30 IST (Dec 22, 21:00 WAT) · 1st $15,000 (3 winners) · build with Atlassian Forge · demo video under 5 min · check country eligibility.",
+  },
+  {
+    id: 32,
+    name: "MLH Fellowship — Spring 2027",
+    host: "Major League Hacking",
+    date: "2027-01-04",
+    prize: "Educational stipend",
+    url: "https://fellowship.mlh.com",
+    tags: ["MLH", "Fellowship", "Open Source"],
+    note: "12-week program Jan 25–Apr 16, 2027 · fully remote · ~20h/week · application deadline Jan 4, 2027 · requires previous MLH Hackathon or Global Hack Week participation · APAC not eligible.",
+  },
 ];
 
 const STATUSES = [
