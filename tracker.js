@@ -275,6 +275,16 @@ const HACKATHONS = [
     tags: ["Solana", "Perps", "Prediction Markets"],
     note: "Submissions close Dec 8, 4:00pm ET (22:00 WAT) · judging through Dec 15 · 1st $9,900.",
   },
+  {
+    id: 28,
+    name: "Twilio Voice AI Hackathon",
+    host: "Twilio",
+    date: "2027-01-25",
+    prize: "$30,000 in prizes",
+    url: "https://twilio.devpost.com/",
+    tags: ["Twilio", "Voice AI", "Agents"],
+    note: "Ends Jan 25, 2027, 8:00pm ET (Jan 26, 02:00 WAT) · winners Feb 19 · 2 tracks, 1st $7,500 each.",
+  },
 ];
 
 const STATUSES = [
