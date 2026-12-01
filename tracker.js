@@ -235,6 +235,16 @@ const HACKATHONS = [
     tags: ["Dubai", "Agents", "Chamber"],
     note: "Registration deadline is January 2027 — exact date still to be published.",
   },
+  {
+    id: 24,
+    name: "Nervos — Fiber Network Product Hackathon",
+    host: "Nervos / Fiber Network",
+    date: "2026-12-18",
+    prize: "$20,000 prize pool",
+    url: "https://talk.nervos.org/t/show-me-the-use-case-fiber-network-product-hackathon-announcement/11371",
+    tags: ["Nervos", "Fiber", "Payments"],
+    note: "Registered Dec 1 · build 4–18 Dec · submissions close Dec 18, 23:59 UTC (Dec 19, 00:59 WAT) · submit via CKBoost.",
+  },
 ];
 
 const STATUSES = [
