@@ -325,6 +325,16 @@ const HACKATHONS = [
     tags: ["MLH", "Fellowship", "Open Source"],
     note: "12-week program Jan 25–Apr 16, 2027 · fully remote · ~20h/week · application deadline Jan 4, 2027 · requires previous MLH Hackathon or Global Hack Week participation · APAC not eligible.",
   },
+  {
+    id: 33,
+    name: "Rive Realm Challenge",
+    host: "Rive / Contra",
+    date: "2026-12-15",
+    prize: "$10,000 cash prize",
+    url: "https://contra.com/community/topic/riverealmchallenge",
+    tags: ["Rive", "Animation", "Design"],
+    note: "Enter by Dec 15, 11:59pm PST (Dec 16, 08:59 WAT) · $10K cash prize · build with Rive.",
+  },
 ];
 
 const STATUSES = [
