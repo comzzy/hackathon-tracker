@@ -1051,6 +1051,11 @@ el("resetFilters").addEventListener("click", () => {
   saveState();
 });
 
+el("searchJump").addEventListener("click", () => {
+  el("search").scrollIntoView({ behavior: "smooth", block: "center" });
+  el("search").focus({ preventScroll: true });
+});
+
 el("resetAll").addEventListener("click", () => {
   state.items = {};
   saveState();
