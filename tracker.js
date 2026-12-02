@@ -335,6 +335,16 @@ const HACKATHONS = [
     tags: ["Rive", "Animation", "Design"],
     note: "Enter by Dec 15, 11:59pm PST (Dec 16, 08:59 WAT) · $10K cash prize · build with Rive.",
   },
+  {
+    id: 34,
+    name: "Build with CMC: API Hackathon, Round 2",
+    host: "CoinMarketCap",
+    date: "2026-12-09",
+    prize: "$10K in prizes (API access + swag)",
+    url: "https://coinmarketcap.com/api/resources/api-hackathon-2026-11/",
+    tags: ["CoinMarketCap", "API", "Crypto"],
+    note: "Submissions close Dec 9, 23:59 UTC (Dec 10, 00:59 WAT) · 4 tracks · top 3 win a year of CMC API access · public GitHub repo + demo + X post with #BuildwithCMC required · results Dec 30.",
+  },
 ];
 
 const STATUSES = [
