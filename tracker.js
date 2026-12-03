@@ -124,8 +124,9 @@ const HACKATHONS = [
     host: "Concordium",
     date: "2026-12-09",
     prize: "3M CCD",
-    url: "https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club",
+    url: "https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon",
     tags: ["Concordium", "Agents", "Trusted"],
+    note: "Submissions close Dec 9, 23:59 UTC (Dec 10, 00:59 WAT) · top 3 each win 1M CCD · build on Concordium testnet · public repo + demo video up to 3 min.",
   },
   {
     id: 13,
