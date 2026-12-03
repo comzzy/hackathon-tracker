@@ -104,10 +104,11 @@ const HACKATHONS = [
     id: 10,
     name: "Reddit — Game of the Day Hackathon",
     host: "Reddit",
-    date: "2026-12-08",
+    date: "2026-12-09",
     prize: "$35,000 prize pool",
     url: "https://redditgameofday2026.devpost.com/",
     tags: ["Reddit", "Games", "Devpost"],
+    note: "Closes Wed 9 Dec, 03:00 WAT · 23 prizes incl ten $1,000 honourable mentions · app listing + demo post only, no video/repo, app must stay unpublished.",
   },
   {
     id: 11,
