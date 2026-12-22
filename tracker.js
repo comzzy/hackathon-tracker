@@ -1287,6 +1287,36 @@ const HACKATHONS = [
     tags: ["Stellar", "Open Source", "Drips"],
     note: "Ends Dec 23, 15:00 WAT; runs Dec 16–23 · fix issues in open-source Stellar ecosystem repos for points-based rewards · no country restriction stated, GitHub sign-in and identity verification required · $75,000 reward budget shared by points.",
   },
+  {
+    id: 129,
+    name: "Fly.io — Hack-mas 2026",
+    host: "Fly.io",
+    date: "2027-01-02",
+    prize: "$5,000",
+    url: "https://fly.io/hackmas/",
+    tags: ["Fly.io", "Agents", "Sprites"],
+    note: "Runs Dec 26–Jan 1, submissions close midnight PST Jan 1 (Jan 2, 09:00 WAT) · build a personal agent on Fly.io Sprites using at least one connector, share a demo publicly · Nigeria eligible (not on exclusion list), Fly.io account needed, compute on free plan · $5,000 cash, grand prize $2,500, plus partner prizes.",
+  },
+  {
+    id: 130,
+    name: "CodSpeed — xMas Performance Challenge",
+    host: "CodSpeed",
+    date: "2027-01-01",
+    prize: "$20,000",
+    url: "https://xmas.codspeed.io/",
+    tags: ["CodSpeed", "Performance", "Open Source"],
+    note: "Ends Jan 1, 00:59 WAT (Dec 31, 23:59 UTC) · optimize frozen open-source projects via the CodSpeed CLI, tests must pass, AI tools encouraged · no country restriction stated · $20,000 total, project prizes $15,000 cash plus DDR5/cash leaderboard prizes.",
+  },
+  {
+    id: 131,
+    name: "Context.dev — Hackmas 2026",
+    host: "Context.dev",
+    date: "2027-01-20",
+    prize: "$70,000",
+    url: "https://hackmas.dev/",
+    tags: ["Context.dev", "Revenue", "Products"],
+    note: "Ends Jan 20, 19:00 WAT · build a new digital product and sell it to real customers, ranked by verified profit, must use Context.dev ($40 credits given) · solo or up to 2 teammates, no country restriction stated · $70,000 pool across top 15, 1st $22,000.",
+  },
 ];
 
 const STATUSES = [
