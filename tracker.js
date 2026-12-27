@@ -1317,6 +1317,28 @@ const HACKATHONS = [
     tags: ["Context.dev", "Revenue", "Products"],
     note: "Ends Jan 20, 19:00 WAT · build a new digital product and sell it to real customers, ranked by verified profit, must use Context.dev ($40 credits given) · solo or up to 2 teammates, no country restriction stated · $70,000 pool across top 15, 1st $22,000.",
   },
+  {
+    id: 132,
+    name: "Vibed — $25,000 Hackathon",
+    host: "Vibed Cards",
+    date: "2027-01-08",
+    prize: "$25,000 USDC",
+    url: "https://vibed.cards/hackathon",
+    tags: ["Vibed", "Solana", "Payments"],
+    reg: { deadline: "2026-12-31", note: "Applications close" },
+    note: "Ends Jan 8, 00:59 WAT (Jan 7, end of day UTC); applications close Dec 31 · build a real product on Vibed's white-labels on Solana: Cards API, Telegram card bot or branded trading terminal, four tracks including community choice · solo or teams of up to 5, no country restriction stated · $25,000 in USDC on Solana.",
+  },
+  {
+    id: 133,
+    name: "NIH/NLM — SPARK PubMed/PMC Challenge",
+    host: "NIH National Library of Medicine",
+    date: "2027-01-15",
+    prize: "$250,000",
+    url: "https://www.nih.gov/challenges/semantic-precision-ai-retrieval-knowledge-spark-pubmedpmc-challenge",
+    tags: ["NIH", "NLM", "AI", "Research"],
+    reg: { deadline: "2027-01-02", note: "Registration closes Jan 2, 10:59 WAT (4:59 AM ET)" },
+    note: "Docker/code submission due Jan 15, 2027, time unconfirmed; registration closes Jan 2, 10:59 WAT (4:59 AM ET); result submissions due Jan 30 · two AI tasks on PubMed/PMC literature: find the right paper, or answer with cited evidence, submitted as Docker images · cash prizes only for US citizens, permanent residents or US entities, 18+; non-US participants can join a team but cannot receive prize money · $250,000 total, $125,000 per task, 1st $100,000 and 2nd $25,000.",
+  },
 ];
 
 const STATUSES = [
